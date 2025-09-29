@@ -23,6 +23,30 @@ class DatabaseConfig(BaseModel):
         """构建数据库连接URL"""
         return f"{self.engine}://{self.user}:{self.password}@{self.host}:{self.port}/{self.name}"
 
+    @property
+    def async_url(self) -> str:
+        """构建异步数据库连接URL"""
+        engine_lower = self.engine.lower()
+
+        if "+" in engine_lower:
+            return self.url
+
+        async_driver_mapping = {
+            "postgres": "postgresql+asyncpg",
+            "postgresql": "postgresql+asyncpg",
+            "sqlite": "sqlite+aiosqlite",
+        }
+
+        async_engine = async_driver_mapping.get(engine_lower)
+        if not async_engine:
+            return self.url
+
+        prefix = f"{self.engine}://"
+        if self.url.startswith(prefix):
+            return f"{async_engine}://" + self.url[len(prefix):]
+
+        return self.url
+
 
 class StorageConfig(BaseModel):
     """存储配置"""
@@ -67,6 +91,24 @@ class PerformanceConfig(BaseModel):
     max_file_size_mb: int = 100
     max_concurrent_conversions: int = 5
     conversion_timeout_seconds: int = 300
+
+
+class AsyncTaskConfig(BaseModel):
+    """异步任务配置"""
+    vllm_parallel_size: int = 4
+    queue_size: int = 4096
+    proceed_timeout: int = 1800
+    task_check_interval: int = 10
+    max_retry_attempts: int = 3
+    enable_progress_tracking: bool = True
+
+
+class QueueConfig(BaseModel):
+    """队列配置"""
+    memory_threshold_high: float = 0.8
+    memory_threshold_low: float = 0.5
+    db_batch_size: int = 32
+    cleanup_interval_hours: int = 24
 
 
 class CleanupConfig(BaseModel):
@@ -127,6 +169,20 @@ class Settings(BaseSettings):
     # 清理配置
     temp_file_cleanup_hours: int = Field(default=24)
     old_file_cleanup_days: int = Field(default=30)
+    
+    # 异步任务配置
+    vllm_parallel_size: int = Field(default=4)
+    queue_size: int = Field(default=4096)
+    proceed_timeout: int = Field(default=1800)
+    task_check_interval: int = Field(default=10)
+    max_retry_attempts: int = Field(default=3)
+    enable_progress_tracking: bool = Field(default=True)
+    
+    # 队列配置
+    queue_memory_threshold_high: float = Field(default=0.8)
+    queue_memory_threshold_low: float = Field(default=0.5)
+    queue_db_batch_size: int = Field(default=32)
+    queue_cleanup_interval_hours: int = Field(default=24)
     
     @property
     def database(self) -> DatabaseConfig:
@@ -193,6 +249,28 @@ class Settings(BaseSettings):
         return CleanupConfig(
             temp_file_cleanup_hours=self.temp_file_cleanup_hours,
             old_file_cleanup_days=self.old_file_cleanup_days
+        )
+    
+    @property
+    def async_task(self) -> AsyncTaskConfig:
+        """获取异步任务配置"""
+        return AsyncTaskConfig(
+            vllm_parallel_size=self.vllm_parallel_size,
+            queue_size=self.queue_size,
+            proceed_timeout=self.proceed_timeout,
+            task_check_interval=self.task_check_interval,
+            max_retry_attempts=self.max_retry_attempts,
+            enable_progress_tracking=self.enable_progress_tracking
+        )
+    
+    @property
+    def queue(self) -> QueueConfig:
+        """获取队列配置"""
+        return QueueConfig(
+            memory_threshold_high=self.queue_memory_threshold_high,
+            memory_threshold_low=self.queue_memory_threshold_low,
+            db_batch_size=self.queue_db_batch_size,
+            cleanup_interval_hours=self.queue_cleanup_interval_hours
         )
     
     def validate_required_configs(self) -> None:

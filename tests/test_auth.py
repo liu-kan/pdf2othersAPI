@@ -2,6 +2,7 @@
 认证系统测试
 """
 import pytest
+import pytest_asyncio
 import uuid
 from datetime import datetime, timedelta
 from typing import Dict, Any
@@ -14,16 +15,17 @@ from app.services.auth_service import AuthService
 from app.schemas.auth_schemas import CreateApiKeyRequest, UpdateApiKeyRequest
 
 
+@pytest.mark.asyncio
 class TestAuthService:
     """认证服务测试"""
     
-    @pytest.fixture
+    @pytest_asyncio.fixture
     async def auth_service(self, db_session: AsyncSession):
         """创建认证服务实例"""
         return AuthService(db_session)
     
     @pytest.fixture
-    async def sample_api_key_data(self):
+    def sample_api_key_data(self):
         """示例API密钥数据"""
         return CreateApiKeyRequest(
             name="test-key",
@@ -270,17 +272,18 @@ class TestApiKeyModel:
         assert api_key.last_used_at is not None
 
 
+@pytest.mark.asyncio
 class TestAuthenticationAPI:
     """认证API测试"""
     
     @pytest.fixture
-    async def admin_headers(self, test_client: AsyncClient):
+    def admin_headers(self):
         """创建管理员权限的API密钥并返回请求头"""
         # 这里需要实际创建一个具有admin权限的API密钥
         # 由于测试环境的限制，这个实现可能需要根据具体的测试设置来调整
         return {"X-API-Key": "test-admin-key"}
     
-    async def test_create_api_key_endpoint(self, test_client: AsyncClient, admin_headers: Dict[str, str]):
+    async def test_create_api_key_endpoint(self, async_test_client: AsyncClient, admin_headers: Dict[str, str]):
         """测试创建API密钥端点"""
         request_data = {
             "name": "test-api-key",
@@ -290,7 +293,7 @@ class TestAuthenticationAPI:
             "rate_limit_per_hour": 100
         }
         
-        response = await test_client.post(
+        response = await async_test_client.post(
             "/auth/keys",
             json=request_data,
             headers=admin_headers
@@ -304,9 +307,9 @@ class TestAuthenticationAPI:
         assert data["key_info"]["name"] == request_data["name"]
         assert data["key_info"]["permissions"] == request_data["permissions"]
     
-    async def test_list_api_keys_endpoint(self, test_client: AsyncClient, admin_headers: Dict[str, str]):
+    async def test_list_api_keys_endpoint(self, async_test_client: AsyncClient, admin_headers: Dict[str, str]):
         """测试列出API密钥端点"""
-        response = await test_client.get(
+        response = await async_test_client.get(
             "/auth/keys",
             headers=admin_headers
         )
@@ -318,12 +321,12 @@ class TestAuthenticationAPI:
         assert "items" in data
         assert isinstance(data["items"], list)
     
-    async def test_get_current_api_key_info(self, test_client: AsyncClient):
+    async def test_get_current_api_key_info(self, async_test_client: AsyncClient):
         """测试获取当前API密钥信息"""
         # 需要一个有效的API密钥
         headers = {"X-API-Key": "valid-test-key"}
         
-        response = await test_client.get(
+        response = await async_test_client.get(
             "/auth/me",
             headers=headers
         )
@@ -332,9 +335,9 @@ class TestAuthenticationAPI:
         # 具体取决于测试环境中是否有有效的密钥
         assert response.status_code in [200, 401]
     
-    async def test_get_permissions_endpoint(self, test_client: AsyncClient):
+    async def test_get_permissions_endpoint(self, async_test_client: AsyncClient):
         """测试获取权限列表端点"""
-        response = await test_client.get("/auth/permissions")
+        response = await async_test_client.get("/auth/permissions")
         
         assert response.status_code == 200
         permissions = response.json()
@@ -345,10 +348,11 @@ class TestAuthenticationAPI:
         assert "admin:keys" in permissions
 
 
+@pytest.mark.asyncio
 class TestAuthMiddleware:
     """认证中间件测试"""
     
-    async def test_public_endpoints_no_auth(self, test_client: AsyncClient):
+    async def test_public_endpoints_no_auth(self, async_test_client: AsyncClient):
         """测试公开端点无需认证"""
         public_endpoints = [
             "/",
@@ -358,11 +362,11 @@ class TestAuthMiddleware:
         ]
         
         for endpoint in public_endpoints:
-            response = await test_client.get(endpoint)
+            response = await async_test_client.get(endpoint)
             # 公开端点不应该返回401认证错误
             assert response.status_code != 401
     
-    async def test_protected_endpoints_require_auth(self, test_client: AsyncClient):
+    async def test_protected_endpoints_require_auth(self, async_test_client: AsyncClient):
         """测试受保护的端点需要认证"""
         protected_endpoints = [
             "/api/v1/convert",
@@ -373,14 +377,14 @@ class TestAuthMiddleware:
         for endpoint in protected_endpoints:
             # GET请求（对于支持GET的端点）
             if endpoint in ["/api/v1/status/test-id", "/auth/keys"]:
-                response = await test_client.get(endpoint)
+                response = await async_test_client.get(endpoint)
                 assert response.status_code == 401
     
-    async def test_invalid_api_key(self, test_client: AsyncClient):
+    async def test_invalid_api_key(self, async_test_client: AsyncClient):
         """测试无效API密钥"""
         headers = {"X-API-Key": "invalid-key"}
         
-        response = await test_client.get("/auth/me", headers=headers)
+        response = await async_test_client.get("/auth/me", headers=headers)
         assert response.status_code == 401
         
         data = response.json()

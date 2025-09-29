@@ -14,7 +14,7 @@ class Base(DeclarativeBase):
 
 # 创建异步数据库引擎
 engine = create_async_engine(
-    settings.database.url.replace("postgresql://", "postgresql+asyncpg://"),
+    settings.database.async_url,
     echo=settings.log_level.upper() == "DEBUG",
     pool_size=10,
     max_overflow=20,

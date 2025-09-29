@@ -116,7 +116,11 @@ class ApiKeyUsageLog(Base):
     __tablename__ = "api_key_usage_logs"
     
     # 主键
-    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    id: Mapped[int] = mapped_column(
+        BigInteger().with_variant(Integer, "sqlite"),
+        primary_key=True,
+        autoincrement=True
+    )
     
     # 外键关联API密钥
     api_key_id: Mapped[str] = mapped_column(
@@ -166,4 +170,7 @@ ApiKeyUsageLog.__table_args__ = (
     Index('idx_usage_logs_api_key_time', 'api_key_id', 'accessed_at'),
     Index('idx_usage_logs_endpoint_time', 'endpoint', 'accessed_at'),
     Index('idx_usage_logs_ip_time', 'client_ip', 'accessed_at'),
+    {
+        "sqlite_autoincrement": True
+    }
 )

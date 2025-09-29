@@ -22,6 +22,15 @@ from .convert_request import (
     ValidationError,
     APIError
 )
+from .async_task import (
+    TaskStatus as AsyncTaskStatus,
+    JobStatus,
+    SubmitResponse,
+    ProgressInfo,
+    ConversionResults,
+    StatusResponse,
+    TaskSubmitRequest
+)
 
 __all__ = [
     # 文件记录相关
@@ -45,5 +54,14 @@ __all__ = [
     "UploadLimits",
     "SystemInfo",
     "ValidationError",
-    "APIError"
+    "APIError",
+    
+    # 异步任务相关
+    "AsyncTaskStatus",
+    "JobStatus",
+    "SubmitResponse",
+    "ProgressInfo",
+    "ConversionResults",
+    "StatusResponse",
+    "TaskSubmitRequest"
 ]

@@ -136,7 +136,7 @@ class MinerUClient:
             import httpx
             
             async with httpx.AsyncClient(timeout=10.0) as client:
-                response = await client.get(f"{self.vllm_config.api_url}/check_vllm_health")
+                response = await client.get(f"{self.vllm_config.api_url}/health")
                 return response.status_code == 200
                 
         except Exception:

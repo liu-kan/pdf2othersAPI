@@ -6,16 +6,19 @@ import asyncio
 from httpx import AsyncClient
 from typing import Dict, Any
 
-from app.main import app
+from main import app
+from tests.conftest import test_app
 
 
+@pytest.mark.asyncio
 class TestAuthIntegration:
     """认证系统集成测试"""
     
     @pytest.fixture
     async def test_app_client(self):
         """创建测试应用客户端"""
-        async with AsyncClient(app=app, base_url="http://test") as client:
+        from httpx import ASGITransport
+        async with AsyncClient(transport=ASGITransport(app=test_app), base_url="http://test") as client:
             yield client
     
     @pytest.fixture

@@ -8,7 +8,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import __version__, __description__
-from app.api import convert_router, status_router, static_router, health_router, auth_router
+from app.api import convert_router, status_router, static_router, health_router, auth_router, async_convert_router
 from app.config import settings
 from app.database import init_database
 from app.middleware import (
@@ -34,6 +34,16 @@ async def lifespan(app: FastAPI):
         # 初始化数据库
         await init_database()
         logger.info("Database initialized")
+        
+        # 初始化队列管理器
+        from app.core.queue_manager import initialize_queue_manager
+        await initialize_queue_manager()
+        logger.info("Queue manager initialized")
+        
+        # 启动后台处理进程
+        from app.core.process_pool import start_background_processing
+        start_background_processing()
+        logger.info("Background processing started")
         
         # 验证外部依赖
         from app.core import mineru_client, pandoc_client
@@ -66,6 +76,14 @@ async def lifespan(app: FastAPI):
     
     # 关闭事件
     logger.info("Shutting down pdf2othersAPI")
+    
+    # 停止后台处理进程
+    try:
+        from app.core.process_pool import stop_background_processing
+        stop_background_processing()
+        logger.info("Background processing stopped")
+    except Exception as e:
+        logger.error("Failed to stop background processing", error=str(e))
 
 
 # 创建FastAPI应用
@@ -107,6 +125,7 @@ if settings.auth_enabled:
 app.include_router(health_router)
 app.include_router(auth_router)  # 认证路由（在其他路由之前）
 app.include_router(convert_router)
+app.include_router(async_convert_router)  # 异步转换路由
 app.include_router(status_router)
 app.include_router(static_router)
 

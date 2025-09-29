@@ -1,7 +1,7 @@
 """
 处理任务数据模型
 """
-from datetime import datetime
+from datetime import datetime, timedelta
 from enum import Enum
 from typing import Optional, Dict, Any
 
@@ -65,6 +65,7 @@ class ProcessingJob(Base):
     )
     
     # 任务信息
+    task_id: Mapped[Optional[str]] = mapped_column(String(64), nullable=True, index=True)
     job_type: Mapped[str] = mapped_column(String(50), nullable=False)
     status: Mapped[str] = mapped_column(
         String(20), 
@@ -138,3 +139,48 @@ class ProcessingJob(Base):
         self.error_message = error_message
         if metadata:
             self.job_metadata = {**(self.job_metadata or {}), **metadata}
+    
+    def update_progress(self, current_step: str, completed_steps: int, total_steps: int) -> None:
+        """更新任务进度"""
+        progress_data = {
+            "current_step": current_step,
+            "completed_steps": completed_steps,
+            "total_steps": total_steps,
+            "percentage": (completed_steps / total_steps * 100) if total_steps > 0 else 0,
+            "updated_at": datetime.utcnow().isoformat()
+        }
+        
+        if self.job_metadata:
+            self.job_metadata.update(progress_data)
+        else:
+            self.job_metadata = progress_data
+    
+    def get_progress_info(self) -> Optional[Dict[str, Any]]:
+        """获取进度信息"""
+        if not self.job_metadata:
+            return None
+        
+        return {
+            "current_step": self.job_metadata.get("current_step", "unknown"),
+            "completed_steps": self.job_metadata.get("completed_steps", 0),
+            "total_steps": self.job_metadata.get("total_steps", 1),
+            "percentage": self.job_metadata.get("percentage", 0.0)
+        }
+    
+    def estimate_completion_time(self) -> Optional[datetime]:
+        """估算任务完成时间"""
+        if not self.started_at or self.status not in [JobStatus.IN_PROGRESS.value]:
+            return None
+        
+        progress_info = self.get_progress_info()
+        if not progress_info or progress_info["percentage"] <= 0:
+            return None
+        
+        elapsed_time = (datetime.utcnow() - self.started_at).total_seconds()
+        remaining_percentage = 100 - progress_info["percentage"]
+        
+        if remaining_percentage <= 0:
+            return datetime.utcnow()
+        
+        estimated_remaining_time = (elapsed_time * remaining_percentage) / progress_info["percentage"]
+        return datetime.utcnow() + timedelta(seconds=estimated_remaining_time)
