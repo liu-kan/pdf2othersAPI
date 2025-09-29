@@ -149,6 +149,35 @@ cython_debug/
 profile_default/
 ipython_config.py
 
+.qoder
+
 # Remove previous ipynb_checkpoints
 #   git rm -r .ipynb_checkpoints/
+
+# Project specific
+# Storage directories
+storage/
+PDFs_PATH/
+TMP_TRS_DIR/
+
+# Configuration files with secrets
+.env
+.env.local
+.env.production
+
+# Logs
+logs/
+*.log
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Static files
+static/downloads/
+static/md/
+static/txt/
+static/images/
+
 

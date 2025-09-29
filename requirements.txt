@@ -1,0 +1,48 @@
+# Web Framework
+fastapi>=0.104.1
+uvicorn[standard]>=0.24.0
+
+# Database
+sqlalchemy>=2.0.23
+asyncpg>=0.29.0
+alembic>=1.12.1
+
+# Hash computation
+blake3>=0.4.1
+bcrypt>=4.0.1
+
+# Data validation and settings
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# File handling
+python-multipart>=0.0.6
+aiofiles>=23.2.1
+
+# HTTP client
+httpx>=0.25.2
+
+# Environment configuration
+python-dotenv>=1.0.0
+
+# Logging
+structlog>=23.2.0
+
+# Type hints
+typing-extensions>=4.8.0
+
+# Development dependencies
+pytest>=7.4.3
+pytest-asyncio>=0.21.1
+pytest-mock>=3.12.0
+httpx>=0.25.2
+
+# Linting and formatting
+black>=23.11.0
+flake8>=6.1.0
+isort>=5.12.0
+mypy>=1.7.1
+
+# Testing
+pytest-cov>=4.1.0
+pytest-benchmark>=4.0.0
