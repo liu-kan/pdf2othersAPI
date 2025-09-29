@@ -1,0 +1,406 @@
+西藏被子植物新资料
+
+彭国兴 ^(1, 2) , 唐子健 ¹ , 周锦勋 ¹ , 周欣欣 ^(3, 4) , 张挺 ⁵ , 张伟 ⁵ , 唐明 ^(1, 2*)
+
+(1. 保护生物学江西省重点实验室, 江西农业大学, 南昌 330045; 2. 江西乡土树种良种选育与高效利用江西省重点实验室, 江西农业大学, 南昌 330045; 3. 中国科学院华南植物园, 广州 510650; 4. 华南植物迁地保护与利用国家林业和草原局重点实验室,
+
+广州510650；5.中国科学院昆明植物研究所，昆明650201）
+
+摘要：基于西藏自治区边境重点区域植物多样性调查，发现了中国被子植物新记录种2种：菊科长缘毛蓝刺头（Echinops cornigerus DC.）和列当科喜马拉雅小米草（Euphrasia himalayica Wettst.）；西藏自治区省级新分布记录种2种：列当科方茎草（Leptorhabdos parviflora (Benth.) Benth.）和蔷薇科光滑委陵菜（Potentilla×blanda Sojak）。同时确认方茎草属（Leptorhabdos）也是西藏自治区新分布记录属；明确了唇形科菱叶元宝草（Eriophyton rhomboideum (Benth.) Ryding）在我国有分布，更新了其具体分布位置。根据模式标本、活体植物特征和原始文献信息，对于描述不足或错误的种进行更新描述或重新描述，同时提供了所有种的图像资料。
+
+关键词：西藏；中国新记录；省级新记录；被子植物
+
+中图分类号：Q949.7
+
+文献标识码：A
+
+文章编号：2095-0837（2025）04-0454-09
+
+New records of angiosperms in Xizang, China
+
+Peng Guoxing ^(1, 2) , Tang Zijian ¹ , Zhou Jinxun ¹ , Zhou Xinxin ^(3, 4) , Zhang Ting ⁵ , Zhang Wei ⁵ , Tang Ming ^(1, 2*)
+
+(1. Jiangxi Provincial Key Laboratory of Conservation Biology, Jiangxi Agricultural University, Nanchang 330045, China; 2. Jiangxi Provincial Key Laboratory of Improved Variety Breeding and Efficient Utilization of Native Tree Species, Jiangxi Agricultural University, Nanchang 330045, China; 3. South China Botanical Garden, Chinese Academy of Sciences, Guangzhou 510650, China; 4. Key Laboratory of National Forestry and Grassland Administration on Plant Conservation and Utilization in Southern China, Guangzhou 510650, China; 5. Kunming Institute of Botany, Chinese Academy of Sciences, Kunming 650201, China)
+
+Abstract: Based on a comprehensive botanical survey conducted in key border regions of the Xizang Autonomous Region, China, two angiosperms, Echinops cornigerus DC. (Asteraceae) and Euphrasia himalayica Wettst. (Orobanchaceae), were documented as newly recorded species in China. Additionally, two species were newly recorded at the provincial level in Xizang, including Leptorhabdos parviflora (Benth.) Benth. (Orobanchaceae) and Potentilla×blanda Sojak (Rosaceae), with Leptorhabdos also representing a newly recorded genus for the region. The distribution of Eriophyton rhomboideum (Benth.) Ryding within China was confirmed, and its known locations were revised and updated. With the exception of L. parviflora, all species previously lacking sufficient taxonomic characterization were supplemented with revised morphological descriptions derived from examination of type specimens, in situ observations of living plants, and review of original literature. Diagnostic images of all newly recorded and updated species are included.
+
+Key words: Xizang; Chinese new records; Provincial new records; Angiosperms
+
+青藏高原是世界上海拔最高、幅员最广的高原之一，拥有1500属12000多种维管植物[1,2]，其东部的喜马拉雅山区和东南部的横断山区是世界生物多样性最高的地区之一，而其内部的区域由于气候恶劣，物种较为贫乏[3,4]。阿里地区位于青藏高原西南区域，该区域种子植物分布复杂，反映了其典型的温带特征和历史演化期较短的特点[5]，但由于气候、交通等多种因素的限制，涉及阿里地区的植物多样性的调查仍然较少。作者于2024年对西藏自治区阿里地区的植物资源和主要植物群落进行调查，尤其是加强了靠近中尼、中印等边境地区的植物调查，以期完善阿里地区植物调查空白区域的植物本底资料。通过查阅国内外植物志等，结合原始文献资料，并在Global Plants（https://www.botanicalgarden.cn/jstor.html）以及Global Biodiversity Information Facility（GBIF，https://www.gbif.org）等网站进行标本查阅和比对，确认长缘毛蓝刺头（Echinops
+
+cornigerus DC.）（菊科）、喜马拉雅小米草（Euphrasia himalayica Wettst.）（列当科）为中国新分布记录种；方茎草（Leptorhabdos parviflora（Benth.）Benth.）（列当科）、光滑委陵菜（Potentilla×blanda Sojak.）（蔷薇科）为西藏自治区省级新分布记录种；菱叶元宝草（Eriophyton rhomboideum（Benth.）Rydig）（唇形科）在《中国植物志》和Flora of China中报道西藏可能有分布，但尚无直接证据。通过野外调查和标本检查，本研究确认其在西藏有分布，并公布了其具体分布地。以上物种凭证标本存放于江西农业大学树木标本馆（JXAU）和中国科学院华南国家植物园（IBSC）。
+
+1 中国新记录种
+
+1.1 长缘毛蓝刺头（新拟，图1）
+
+Echinops cornigerus DC., Prodr. 6: 525. 1838.
+
+[]
+图1长缘毛蓝刺头
+
+Fig.1 Echinops cornigerus
+[]
+A：体态；B：生境；C：标本；D、G：叶背细节；E：单花及管状小花；F：头状花解剖；G：叶背及叶刺；H：叶表面。
+A: Habit; B: Habitat; C: Specimen of E. cornigerus; D,G: Leaf; E: Single flower and tubular floret; F: Anatomy of a capitulum; G: Leaf (abaxial side); H: Leaf (adaxial side).
+
+[]
+
+[]
+
+[]
+
+[]
+
+[]
+
+Type: Cachemire (Kashmir), 1833, J. F. Royle 40 (Holotype: G-DC (G00499161), digital image!).
+
+多年生草本，高约 60 ∼ 120 cm 。茎直立，丛生，上部通常有短或长花序分枝，全部茎枝被密
+
+厚白色蛛丝状绵毛，下部渐稀毛。叶互生，纸质，二回或三回羽状深裂，长 10 ∼ 20 cm ，宽 8 ∼ 10 cm ；叶尖均具长直刺，长约 2 ∼ 3 cm ；向上叶渐小，与基部及下部茎叶等样分裂，无柄或有较
+
+短的柄；叶片两面异色，上面灰绿色或银灰绿色，叶脉与叶背面密被白色厚蛛丝状绵毛。多数头状花序的小花聚成复头状花序，呈球状单生枝端或茎顶，直径 7 ∼ 9 cm ；头状花序，长 2 ∼ 3 cm ；管状小花基部有呈刚毛状的白色长纤维状毛与1~2层苞叶围绕四周，长 2 ∼ 3.5 cm ，每朵小花附着一长刺状角质化苞片，长 6 ∼ 8 cm ，小花外苞片长 1.5 ∼ 2 cm ，线状倒披针形；花冠管状，花两性，白蓝色或紫色，通常5深裂，长 1 ∼ 1.5 cm ；聚药雄蕊较花冠长 1.5 ∼ 2 mm ，雌蕊长 2 ∼ 2.5 cm ，柱头二裂。瘦果倒圆锥状，灰黑色，有细纵肋长 0.5 cm 。花期7-9月，果期7-10月[6]。
+
+分布：中国（西藏阿里地区），克什米尔（拉达克），巴基斯坦西部，印度北部，塔吉克斯坦，乌兹别克斯坦，阿富汗，尼泊尔[7]。
+
+生境：海拔为 2500 ∼ 3500m 的干燥草原、岩石斜坡或荒漠化的砾石滩[8]。
+
+凭证标本：中国西藏自治区阿里地区札达县底雅乡什布奇村，边防处路边，31.814 793^(∘)N 78.750 63^(∘)E ，海拔3106.11m，2024年7月25日，唐明、周欣欣、彭国兴JXAU-570（IBSC，JXAU）。
+
+菊科蓝刺头属（Echinops）植物约有130余种，主要分布在热带非洲、地中海盆地和中亚，极少数种类见于北非与东亚地区。该属大多是多年生植物，少一、二年生，常作为路边和退化土地上的优势种或伴生种，广泛存在于次生植物群落中，在生态较为稳定的植被中较少[9,10]。蓝刺头属植物的主要分类特征需要综合管状花的长苞片以及其被毛情况。由于其易受环境影响而表现多型性，而现存标本往往不完整，使得该属植物的分类与鉴定存在一定困难[11]。蓝刺头属植物是我国传统医药中具有鲜明的民族特色以及地方特色的植物药，在世界医药领域享有盛誉，其开发、利用潜力巨大[12]。近些年关于蓝刺头属的研究主要集中在蓝刺头属药理学方向，对于其分类学相关研究较少。
+
+我国蓝刺头属植物约有 17 种, 主要分布于黑龙江、吉林、辽宁、新疆、甘肃、内蒙古、河北、山西及陕西等 19 个省或自治区 ^([13, 14]) , 分布地点比较广, 而且资源蕴藏量较丰富。据《中国植物志》 ^([13]) 记载, 西藏地区可能有两种蓝刺头属植物,分别为西藏蓝刺头（Echinops tibeticus Bunge.）
+
+和长缘毛蓝刺头（Echinops cornigerus DC.）（其中前者已被 Ali[15]处理为后者的异名），但仅限于推测，并无凭证标本和具体分布地点，陈又生等[16]对西藏维管植物编目和分布数据集研究也并未记录该种。本次采集到的长缘毛蓝刺头分布在札达县底雅乡什布奇村，靠近中印边境交界地区，生于较为干旱的荒漠地区[17,18]。
+
+1.2 喜马拉雅小米草（新拟，图2:A~D、D-1）
+
+Euphrasia himalayica Wettst., Monogr. Euphrasia: 180 (1896).
+
+Type: India. Kumaun, Mulapa Gadh, Darma, 1886, J. F. Duthie 5851 (lectotype designated by Pennell (1943: 109): WU(WU0037568), digital image!).
+
+一年生半寄生草本植物。茎直立，高 5∼ 15 cm ，不分枝或少分枝，被白色下勾刺状柔毛。叶和苞叶均无柄，基部楔形，长 1 ∼ 1.5cm ，宽 1mm ，每边有2~3个锯齿，锯齿急尖、渐尖，同时密被刚毛或柔毛。总状花序，唇形花；花萼管状，与叶被同类毛，长 4 ∼ 5mm ；花冠白色，外被白色柔毛，上唇较短，1裂，先端稀浅裂或渐尖，稀带紫色，下唇较上唇长，2深裂，先端凹缺，长 8 ∼ 10mm ，有点状黄色舌斑，每个花瓣有2或3条条纹。蒴果长矩圆状，长 4 ∼ 9mm ，宽 2∼ 3mm 。花期5-9月。
+
+分布：中国（西藏阿里地区），印度北部，巴基斯坦（哈扎拉，库拉姆），尼泊尔，查谟和克什米尔[19]。
+
+生境：海拔约 2500 ∼ 4500 m 的河边和溪流边草甸，常为禾本科的伴生种。
+
+凭证标本：中国西藏自治区阿里地区噶尔县，河边碎石滩草甸中，与多种禾本科植物混生， 31.903149^(∘)N ， 80.09616^(∘)E ，海拔 4546.3m ，2024年7月28日，唐明、周欣欣、彭国兴等JXAU-606（IBSC，JXAU）。
+
+小米草属（Euphrasia）是以禾本科为寄主的半寄生植物，主要分布于北半球和南半球的温带地区[20]。基于同属近似种形态学比较，喜马拉雅小米草茎直立，不分枝或少分枝，茎、叶、苞叶及花萼密被下勾刺状腺毛，叶片基部呈楔形，边缘具齿。其近缘种短腺小米草（Euphrasia regelii Wettst.）（图版Ⅱ：E、E-1、F）全株被顶端为头
+
+[]
+
+[]
+
+[]
+Fig. 2 Euphrasia himalayica (A-D), Euphrasia regelii (E, F) and Euphrasia hirtella (G, H)
+
+[]
+
+图2喜马拉雅小米草（A~D）、短腺小米草（E、F）和长腺小米草（G、H）
+[]
+A：生境；B：花序；C：花冠侧面图；D：体态（D-1：腺毛）；E：短腺小米草；E-1：腺毛；F：短腺小米草侧视图；G：花；H：长腺小米草；H-1：腺毛。
+
+[]
+A: Habitat; B: Inflorescence; C: Corolla (side view); D: Habit (D-1: Glandular hairs); E: Euphrasia regelii (E-1: Glandular hairs); F: Side view of Euphrasia regelii; G: Flowers; H: Euphrasia hirtella; H-1: Glandular hairs.
+
+[]
+
+[]
+
+状的短腺毛和刚毛，而长腺小米草（E. hirtella Jord. ex Reut）（图版Ⅱ：G、H、H-1）全株被顶端为头状的长腺毛并与其他毛混生[21]，与喜马拉雅小米草差别较大（表1）。
+
+2 省级新记录种
+
+2.1 方茎草（图3：F~H）
+
+Leptorhabdos parviflora (Benth.) Benth. in DC., Prodr. 10: 510 (1846); 中国植物志, 67(2): 352 (1979).
+
+—Gerardia parviflora Benth., Scroph. Ind. 48 (1835).
+
+Type: India. Kamaon, 1830, Wallich 3888(isotypes: K (K004129279), K (K004129293), BR
+
+(BR000000542404), digital image!).
+
+分布：中国西藏（阿里地区）、甘肃（安西）、新疆；巴基斯坦，阿富汗，尼泊尔，印度等[22]。
+
+生境：生于海拔 800 ∼ 1500 m 的河边阶地砾石滩、干草原、洼地[23]。
+
+凭证标本：中国西藏自治区阿里地区札达县，底雅乡河边阶地砾石滩，31.790209°N，78.96379°E，海拔3516.32m，2024年7月24日，唐明、周欣欣、彭国兴等JXAU-552（IBSC，JXAU）。
+
+本种为一年生草本，茎直立呈四方形，多分枝，整株呈扫帚状，下部呈紫褐色，花粉红色[24]，易辨认。《中国植物志》[24]等文献确认该种在新疆分布较多，且编者根据该种的整体分布范围，推测其在西藏应有分布，但并无直接证据，也未
+
+Table 1 Morphological comparison of Euphrasia himalayica with two closely related species
+表 1 喜马拉雅小米草与两近似种鉴别特征
+
+鉴定特征 Identification characteristics
+喜马拉雅小米草 Euphrasia himalayica
+短腺小米草 Euphrasia regelii
+长腺小米草 Euphrasia hirtella
+叶片
+基部楔形，叶端突尖，叶上面和下面密被腺毛
+基部宽楔形，叶端急尖或渐尖，叶片上面密被头状短腺毛，背面密被腺毛
+基部楔形至圆钝，叶端渐尖，叶片上面与下面密被刚毛或腺毛
+茎
+分枝或少分枝，被下勾刺状腺毛
+分枝或少分枝，被下勾刺状短腺毛
+不分枝或少有上半部分枝，密被长腺毛
+花冠裂片
+上唇1裂，稀带紫色，顶端常渐尖，少凹缺
+上唇淡紫色，上唇、下唇浅裂凹缺
+上唇淡紫色或白色，上唇略凹或圆形
+腺毛
+全株腺毛较为均匀
+被刚毛，顶端为头状短腺毛
+各部分有顶端头状长腺毛，与其他毛混生
+[]
+图3光滑委陵菜（A、A-1、A-2、B、C、E）、钉柱委陵菜（A-3、D）、方茎草（F～H）
+
+[]
+
+[]
+
+[]
+
+Fig. 3 Potentilla × blanda (A, A-1, A-2, B, C, E), Potentilla saundersiana (A3, D), and Leptorhabdos parviflora (F-H)
+[]
+A：生境（A-1：叶正面；A-2：叶背面；A-3：叶特写）；B：花正面图；C：叶背面；D：钉柱委陵菜；E：标本；F：标本；G：方茎草；H：花序。
+
+[]
+A: Habitat (A-1: Specimen leaf (adaxial view); A-2: Specimen leaf (abaxial view); A-3: Close-up image of leaves) ; B: Flower (top view); C: Detailed view of leaf; D: P. saundersiana; E: Specimen; F: Specimen; G: L. parviflora; H: Inflorescence.
+
+[]
+
+[]
+
+[]
+
+见该种分布于西藏的标本记录。我们首次在札达县采集到该种，确认了其在西藏的分布。
+
+2.2 光滑委陵菜（新拟，图3：A、A-1、A-2、B、C、E）
+
+Potentilla×blanda Sojak in Cas. Nár. Muz. Praze, Rada Přír. 151(4): 206 (1982 Publ. 1983).
+
+Type: Turkestan (Turkistan), Fergana, Jugum Alaicum Irope Sary-tasch, Alexeenko 1374 (type: LE, not seen)[25].
+
+多年生草本。丛生，根粗壮，圆柱形。花茎直立或上升，高 5 ∼ 25 cm ，被白色柔毛。基生叶3或5掌状复叶，连叶柄长 5 ∼ 10 cm ，密被白色绒毛，小叶无柄；小叶片长圆倒卵形，长 1∼ 2cm ，宽 1.5 ∼ 2cm ，基部楔形，边缘有8~16个均匀的缺刻状锯齿，齿顶端急尖，上面灰绿色，伏生光滑白色柔毛，下面密被白色绒毛，沿脉伏生密柔毛，茎生叶 2 ∼ 3cm ，小叶 2 ∼ 3cm ，与基生叶小叶相似；基生叶托叶膜质，淡绿色，卵状披针形，外被白色长柔毛，茎生叶托叶草质，淡绿色，卵状披针形，顶端渐尖。聚伞花序顶生，有花3~6朵，花梗长 8 ∼ 10 cm ，外被白色绒毛；花直径 1.5 ∼ 2cm ；萼片三角卵形或三角披针形，具柔毛，副萼片披针形，顶端尖锐，比萼片短或几等长，外被白色柔毛；花瓣黄色，倒卵形，比萼片略长或长1倍；雄蕊约20，花柱近顶生，长约
+
+1 mm , 基部膨大[26]。花果期 6-8 月。
+
+分布：中国西藏（阿里地区）、新疆（天山和帕米尔-阿拉亚地区以及喀喇昆仑山地区等西喜马拉雅地区）；吉尔吉斯斯坦，塔吉克斯坦，印度，哈萨克斯坦等地区[27]。
+
+生境：生于海拔约 4800m 以下的河边碎石滩沙化的土壤中[25]。
+
+凭证标本：中国西藏自治区阿里地区札达县，底雅乡河边碎石滩中，31.857004°N，79.108185°E，海拔4619.97m，2024年7月24日，唐明、周欣欣、彭国兴等JXAU-520（IBSC，JXAU）。
+
+委陵菜属是北温带分布的一个大属[28]，通常为多年生草本植物，少数为一、二年生草本或小灌木。Soják[26]在研究中表明光滑委陵菜是显脉委陵菜（P. nervosa JUZ.）和全白委陵菜（P. hololeuca Boiss. ex Lehm.）的自然杂交种，其形态上与钉柱委陵菜 P. saundersiana Royle最为相似（图3：A-3、D），但其基生叶形态和毛被特征以及花柱形态明显不同。光滑委陵菜与相似种和亲本种的形态比较见表2和表3。
+
+3 新补充资料
+
+菱叶元宝草（图4）
+
+Eriophyton rhomboideum (Benth.) Ryding.
+
+Table 2 Morphological comparison of Potentilla×blanda and P. saundersiana
+表 2 光滑委陵菜与钉柱委陵菜鉴别特征比较
+
+鉴定特征 Identification characteristics
+光滑委陵菜 Potentilla×blanda
+钉柱委陵菜 P. saundersiana
+基生叶
+3或5掌状复叶；上面灰绿色，伏生光滑白色柔毛；下面密被白色绒毛，沿脉伏生密柔毛
+3~5掌状复叶；上面绿色，伏生稀疏柔毛；下面密被白色绒毛，沿脉伏生疏柔毛
+花
+直径1.5~2cm，花瓣顶端微凹
+直径1~1.4cm，花瓣顶端下凹，比萼片略长或长1倍
+花柱
+基部膨大
+基部不膨大，呈钉状
+Table 3 Morphological comparison of Potentilla × blanda with parent species
+表 3 光滑委陵菜与亲本种比较
+
+鉴定特征 Identification characteristics
+光滑委陵菜 Potentilla×blanda
+全白委陵菜 P. hololeuca
+显脉委陵菜 P. nervosa
+叶片
+宽1.5~2cm
+宽0.8~1.5cm
+宽0.7~1.5cm
+叶缘
+边缘有8~16个均匀的缺刻状锯齿，齿顶端急尖
+边缘篦齿状分裂，裂片长圆形，顶端钝或急尖
+边缘有6~10锯齿，齿急尖或钝尖
+叶色与被毛
+上面灰绿色，伏生光滑白色柔毛；下面密被白色绒毛，沿脉伏生密柔毛
+上面绿色，被白色疏柔毛；下面密被灰白色绒毛及长柔毛，沿脉被白色绒毛及长柔毛
+上面草绿色，被伏生疏柔毛，有时被稀疏灰白色绒毛；下面被灰白色绒毛，沿脉被伏生白色长柔毛
+基生叶
+3或5掌状复叶，外被白色长柔毛，连叶柄长5~10cm
+羽状复叶，外被疏长柔毛，连叶柄长2~6cm
+掌状3出复叶，外被伏生长柔毛，连叶柄长3~10cm
+花茎
+直立或上升，高15~25cm
+直立或上升，高5~25cm
+直立或基部略弯，高16~30cm
+副萼片
+披针形，顶端尖锐，比萼片短或几等长，外被白色柔毛
+窄长圆形，顶端微钝，比萼片短，外被绒毛及绢毛
+带形或披针形，顶端渐尖或微钝，与萼片近等长，外被伏生疏柔毛
+花瓣
+倒卵形，比萼片略长或长1倍
+倒心脏形，常比萼片长1~2倍
+倒卵形，比萼片长0.5~1倍
+[]
+图4菱叶元宝草
+
+[]
+
+[]
+
+Fig.4 Eriophyton rhomboideum
+[]
+A：体态；B：生境；C：体态；D：花序；E：叶正面；F：叶背面；G：花冠正面图；H：花萼；I：花冠侧视图。
+
+[]
+A: Habit; B: Habitat; C: Habit; D: Inflorescence; E: Leaf (adaxial side); F: Leaf (abaxial side); G: Corolla (front view); H: Calyx; I: Corolla (side view).
+
+[]
+
+[]
+
+Taxon 60(2): 482 (2011).
+
+Lariat. Gen. Spec.: 509 (1834).
+
+—Lamium rhomboideum (Benth.) Benth.
+
+—Alajra rhomboidea (Benth.) Ikonn. Novosti
+
+Sist. Vyssh. Rast. 8: 274 (1971); 中国植物志, 65(2): 498(1977); Flora of China, 17: 160 (1994).
+
+Type: India. Kanaour, 1832, Royle 1518 (Type: K(K000509214), digital images!).
+
+草本植物，不分枝，丛生。茎高 10 ∼ 30 cm 上部直立，下部曲折、细弱，具鳞片状叶，全株密被白色绒毛状长柔毛。叶具柄，菱形或宽菱形，上半部叶大，长约 5 ∼ 10 cm ，宽与长略相同，叶缘钝尖均匀深圆齿，下半部叶近全缘，基部宽楔形，掌状网脉或扇形网状，叶两面密被白色绒毛，常为草绿色或绿色。轮伞花序，每叶腋具2或4花；苞片钻形，被柔软的绵毛，与花萼等长；花萼长 1.5 ∼ 2cm ，外被柔软的长柔毛，萼齿呈披针状线形；花冠淡蓝紫色或淡紫色，长约 3.8 cm 外面被白色微柔毛，下唇较上唇长 0.5 ∼ 1cm ，喉部增大，冠檐二唇形，上唇盔状，两侧深裂钝尖，中间钝尖 1 ∼ 2 浅裂，下唇宽，3裂，中部花冠较长，中间凹缺，侧裂片卵圆形，顶部不规则波浪形，近全缘。花药被长硬毛。
+
+分布：中国西藏（阿里地区）；阿富汗至印度西北部[29]。
+
+生境：生于海拔 4000 ∼ 5000m 干涸的溪流边砾石滩沙化土地[30]。
+
+凭证标本：中国西藏自治区阿里地区札达县，底雅乡普色斯塘山溪流附近碎石滩中，31.859037°N，79.108536°E，海拔4578.08m，2024年7月24日，唐明、周欣欣、彭国兴等JXAU-511（IB-SC，JXAU）。
+
+该种原学名为 Alajja rhomboidea，隶属于菱叶元宝草属（Alajja）。Bendiksby等[31]基于分子系统学证据，已将菱叶元宝草属处理为绵参属（Eriophyton）的异名。
+
+李锡文在《中国植物志》和Flora of China推测该种在西藏可能有分布，但均无标本证据[29,30]。陈又生等[16]未记录该种。我们在标本检查过程中，发现两份来自中国的菱叶元宝草标本。一份为1848年采于Kyungar（经考证，该地区为西藏自治区阿里地区札达县东南的香扎拉布底地区附近[32]），另一份为1922年采于Mount Everest（Dzaka Clen）（现属日喀则市定日县境内[33]），结合本次野外调查结果，确认该种在中国西藏有分布，并报道完善该种描述。
+
+该种与绵参（Eriophyton wallichii Benth.）、异叶元宝草（Eriophyton anomalum (Juz.) Lazkov & Sennikov）较为相似，这3种的形态区别如下（表4、图5）。
+
+特殊的地理位置和地形地貌孕育了阿里地区独特的气候环境，使该地区干旱环境下的植被稀疏、植物特化[34]。同时，长缘毛蓝刺头、喜马拉雅小米草、方茎草等植物新分布的发现深刻揭示了中亚、喜马拉雅地质变迁与古地中海之间存在着一定的联系[35, 36]，具有非常重要的研究价值。本研究报道的西藏自治区植物新资料不仅丰富了我国物种多样性，也为研究本地区植物区系的起源和演化与地理和气候变化提供了基础数据[37]。
+
+Table 4 Comparison of Eriophyton rhomboideum with similar species
+表 4 菱叶元宝草与相似种形态比较
+
+鉴定特征 Identification characteristics
+菱叶元宝草 Eriophyton rhomboideum
+异叶元宝草 Eriophyton anomalum
+绵参 Eriophyton wallichii
+茎
+高10~30cm,下部密被白色绒毛状长柔毛
+高12~35cm,地上部分密被白色或淡黄色绵毛
+高10~20cm,下部肉质无毛,上部被绵毛
+叶形
+菱形或宽菱形,上半部叶大且具深圆齿,下半部叶近全缘
+上部叶卵状菱形,下部叶匙形,边缘圆齿或近全缘
+菱形或圆形,顶生叶渐小,中部以上具圆齿
+花序
+轮伞花序,每轮2或4花,苞片钻形被绵毛
+轮伞花序,每轮2或4花,苞片被绒毛
+轮伞花序,每轮6花,苞片刺状密被绵毛
+花萼
+钟形,萼齿披针状线形,外被长柔毛
+钟形,萼齿披针状,密被绵毛
+宽钟形,萼齿三角形,密被绵毛
+花冠
+淡蓝紫色或淡紫色,长3.8cm,下唇长于上唇0.5~1cm,喉部增大
+紫色,长3~4cm,二唇形,下唇稍长
+淡紫至粉红色,长2.2~2.8cm,上唇盔状覆盖下唇
+毛被特征
+全株密被白色绒毛状长柔毛
+茎、叶、花萼均密被白色或淡黄色绵毛
+茎上部、叶及花萼密被绵毛
+[]
+
+[]
+
+[]
+
+[]
+图5 菱叶元宝草（A、B）、异叶元宝草（C、D）和绵参（E、F）比较图
+
+[]
+Fig. 5 Comparison of Eriophyton rhomboideum (A, B), Eriophyton anomalum (C, D) and Eriophyton wallichii (E, F)
+
+[]
+
+A：生境；B：体态（B-1：花序）；C：生境；D：体态（D-1：花序）；E：生境；F：体态（F-1：花序）。
+
+A: Habitat; B: Habit (B-1: Inflorescence) ; C: Habitat; D: Habit (D-1: Inflorescence) ; E: Habitat; F: Habit (F-1: Inflorescence) .
+
+致谢：感谢西藏重点区域野生动植物资源调查项目（二期）（ZL202303601）的资助；感谢国家重要野生植物种质资源库、中国科学院战略生物资源计划、国家重点研发计划（2022YFC2601200）对本研究的支持！
+
+参考文献：
+
+[1] 张德锂, 李炳元, 郑度. 论青藏高原范围与面积[J]. 地理研究, 2002, 21(1): 1-8.
+Zhang YL, Li BY, Zheng D. A discussion on the boundary and area of the Tibetan Plateau in China[J]. Geographical Research, 2002, 21 (1): 1-8.
+[2] Yang LC, Zhou GY, Chen GC. Genetic diversity and population structure of Swertia tetraptera (Gentianaceae), an endemic species of Qinghai-Tibetan Plateau[J]. Biochem Syst Ecol, 2011, 39 (4-6): 302-308.
+[3] 武素功, 杨永平, 费勇. 青藏高原高寒地区种子植物区系的研究 [J]. 云南植物研究, 1995, 17 (3): 233-250.
+Wu SG, Yang YP, Fei Y. On the flora of the alpine region in the Qinghai-Xizang (Tibet) Plateau[J]. Acta Botanica Yunnanica, 1995, 17 (3): 233-250.
+[4] Yu HB, Miao SY, Xie GW, Guo XY, Chen Z, Favre A. Contrasting floristic diversity of the Hengduan Mountains, the Himalayas and the Qinghai-Tibet Plateau Sensu Stricto in China[J]. Front Ecol Evol, 2020, 8: 136.
+[5] Wang SW, Boru BH, Njogu AW, Ochola AC, Hu GW, et al. Floristic composition and endemism pattern of vascular plants in Ethiopia and Eritrea[J]. J Syst Evol, 2020, 58 (1): 33-42.
+[6] Indian Institute of Science. Echinops cornigerus[DB/OL].
+
+India Flora Online. [2025-02-26]. http://indiafloraonline-ces.iisc.ac.in/plants.php?name=Echinops cornigeru.
+[7] eFlora of India. Echinops cornigerus[DB/OL]. (2024-12-24) [2025-01-20]. https://efloraofindia.com/efi/echinops-cornigerus/.
+[8] Botanical Realm. Echinops Cornigerus plant identification guide[DB/OL]. (2024-09-19) [2025-01-20]. https://www.botanicalrealm.com/plant-identification/echinopscornigerus/.
+[9] Ram SN, Roy R, Singh B, Singh RP, Pandey VB. An acylflavone glucoside of Echinops echinatus flowers[J]. Planta Med, 1996, 62 (2): 187.
+[10] Mozaffarian V. A taxonomic survey of Echinops L. tribe Echinopeae (Asteraceae) in Iran: 14 new species and diagnostic keys[J]. Iran J Bot, 2006, 11 (2): 197-239.
+[11] 石铸. 中国菊科兰刺头属植物 [J]. 东北林学院植物研究室汇刊, 1979 (5): 59-71.
+[12] 帕尔哈提·柔孜, 波拉提·马卡比力, 吾古力汗·努尔哈别克, 阿曼古丽·托洪水别克, 海妮, 等. 蓝刺头属植物在我国传统医药中的应用与研究概况 [J]. 中国中药杂志, 2014, 39 (19): 3865-3869.
+Parhat·Rozo, Bolat·Makabel, Ugulhan·Nurhabek, Amangul·Tohonrbek, Hayni, et al. Overview of application and research of Echinops genus in Chinese medicine[J]. China Journal of Chinese Materia Medica, 2014, 39 (19): 3865-3869.
+[13] 石铸. 蓝刺头属 [M]/石铸. 中国植物志. 北京: 科学出版社, 1987, 78 (1): 1-3.
+[14] 吴征镒. 菊科 [M]/吴征镒. 西藏植物志. 北京: 科学出版社,
+
+1987: 874-877.
+[15] Ali SI, Qaiser M. Flora of Pakistan[M]. Karachi: Karachi University Press, 2019, 223: 1-363.
+[16] 陈又生, 宋柱秋, 卫然, 罗艳, 陈文俐, 等. 西藏维管植物多样性编目和分布数据集 [J]. 生物多样性, 2023, 31 (9): 23188.
+Chen YS, Song ZQ, Wei R, Luo Y, Chen WL, et al. A dataset on inventory and geographical distribution of vascular plants in Xizang, China[J]. Biodiversity Science, 2023, 31 (9): 23188.
+[17] Hidalgo O, Sánchez-Jiménez I, Palazzesi L, Loeuille B, Garnatje T. Pollen evolution in the genus Echinops (Cardueae, Asteraceae): deciphering the origin of giant pollen grains[J]. Int J Plant Sci, 2023, 184 (5): 366-377.
+[18] GBIF Secretariat. Echinops cornigerus DC. [DB/OL]. GBIF Backbone Taxonomy. (2023-11-07) [2025-02-25]. https://doi.org/10.15468/39omei.
+[19] Catalogue of Life. Euphrasia himalayica Wettst[DB/OL]. Catalogue of Life. [2025-01-20]. https://www/catalogueoflife.org/data/taxon/3CRVX.
+[20] Yeo PF. The evolutionary significance of the speciation of Euphrasia in Europe[J]. Evolution, 1968, 22 (4): 736-747.
+[21] 洪德元. 小米草属 [M]//中国科学院中国植物志编辑委员会. 中国植物志. 北京: 科学出版社, 1979, 67: 372-386.
+[22] Royal Botanic Gardens: Kew. Leptorhabdos parviflora[DB/OL]. Plants of the World Online. (2008-07-01) [2025-01-20]. https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:804253-1.
+[23] Hong DY, Yang HB, Jin CL, Noel HH. Scrophulariaceae through Gesneriaceae [M]/Wu ZY, Raven PH, eds. Flora of China: Vol. 18. Beijing: Science Press, 1998: 1-212.
+[24] 洪德元.方茎草属[M//中国科学院中国植物志编辑委员会.中国植物志.北京：科学出版社，1979,67:352.
+[25] Shah M. Potentilla×blanda Sojak[DB/OL]//Flora of Pakistan. Mansehra: Department of Microbiology, Hazara University, 81. [2025-01-20]. http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=250096847.
+[26] Soják J. Potentilla L. (Rosaceae) in the former USSR; second part: comments Notes on Potentilla XXIV[J]. Feddes Repertorium, 2009, 120 (3-4): 185-217.
+[27] Kechaykin A. Floristic findings of the genus Potentilla L.
+
+(Rosaceae) on materials of the Herbarium of P. N. Krylov (TK) [J]. Acta Biol Sibirica, 2016, 2 (1): 7-20.
+[28] 张勇, 王一峰. 国产委陵菜属植物资源 [J]. 西北师范大学学报 (自然科学版), 1998, 34 (1): 59-62
+Zhang Y, Wang YF. Plant resources of the genus Potentilla in China[J]. Journal of Northwest Normal University (Natural Science), 1998, 34 (1): 59-62.
+[29] 李锡文. 菱叶元宝草属 [M]/中国科学院中国植物志编辑委员会. 中国植物志. 北京: 科学出版社, 1977, 65: 498.
+[30] Li XW, Hedge IC. Lamiaceae[M]/Wu ZY, Raven PH, eds. Flora of China: Vol. 17. Beijing: Science Press, 1994, 17: 50-299.
+[31] Bendiksby M, Thorbek L, Scheen AC, Lindqvist C, Ryding O. An updated phylogeny and classification of Lamiaceae subfamily Lamioideae[J]. Taxon, 2011, 60 (2): 471-484.
+[32] Strachey R. Narrative of a journey to the lakes Rakas-Tal and Manasarowar, in western Tibet, under-taken in september, 1848[J]. Geogr J, 1900, 15 (2): 150-170.
+[33] Hemsley WB. The Flora of Tibet or High Asia; being a consolidated account of the various Tibetan botanical collections in the herbarium of the Royal Gardens, Kew, together with an exposition of what is known of the Flora of Tibet[J]. Linn Soc London Zool Trans, 1902, 35 (244): 124-265.
+[34] 周家福, 张锦华, 刘淑珍, 干友民. 西藏阿里西部地区种子植物区系研究[J]. 山地学报., 2007, 25(5): 608-615.
+Zhou JF, Zhang JH, Liu SZ, Gan YM. A study on the flora of seed plant in Western Ngari Tibet[J]. Journal of Mountain Science, 2007, 25 (5): 608-615.
+[35] An ZS, Kutzbach JE, Prell WL, Porter SC. Evolution of Asian monsoons and phased uplift of the Himalaya-Tibetan Plateau since Late Miocene times[J]. Nature, 2001, 411 (6833): 62-66.
+[36] Chang DH. The Tibetan Plateau in relation to the vegetation of China[J]. Ann Mo Bot Gard, 1983, 70: 564-570.
+[37] 钟静怡, 叶采金, 吴浩静, 杨漫, 李彬, 等. 青藏高原种子植物区系多样性格局及其影响因素 [J]. 生态学报, 2025, 45(3):1389-1405.
+Zhong JY, Ye CJ, Wu HJ, Yang M, Li B, et al. Diversity patterns and influencing factors of seed plant flora in the Tibetan Plateau[J]. Acta Ecologica Sinica, 2025, 45 (3): 1389-1405.
+
+（责任编辑：周媛）

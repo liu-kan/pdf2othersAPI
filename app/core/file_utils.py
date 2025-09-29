@@ -12,6 +12,7 @@ import aiofiles
 import aiofiles.os
 
 from app.config import settings
+from tools.b64_fname import encode_fname_safe
 
 
 class FileManager:
@@ -22,13 +23,24 @@ class FileManager:
         self.cleanup_config = settings.cleanup
     
     def get_storage_path(self, blake3_hash: str, collision_id: int, file_type: str = "pdf") -> Path:
-        """获取文件存储路径"""
-        storage_dir = self.storage_config.pdfs_path / blake3_hash / str(collision_id)
+        """
+        获取文件存储路径
+        根据设计文档使用 encode_fname_safe 计算路径层级
+        """
+        # 将blake3_hash转换为bytes
+        blake3_bytes = bytes.fromhex(blake3_hash)
+        
+        # 使用encode_fname_safe计算路径层级
+        hash_path_list = encode_fname_safe(blake3_bytes, trunc=8, strict=False, maxLevel=3)
+        
+        # 合成路径
+        hash_path = os.path.join(*hash_path_list)
+        storage_dir = self.storage_config.pdfs_path / hash_path
         storage_dir.mkdir(parents=True, exist_ok=True)
         
         file_extension = {
             "pdf": ".pdf",
-            "md": ".md", 
+            "md": ".md",
             "txt": ".txt"
         }.get(file_type, ".bin")
         
@@ -42,7 +54,15 @@ class FileManager:
     
     def get_images_dir(self, blake3_hash: str, collision_id: int) -> Path:
         """获取图片存储目录"""
-        images_dir = self.storage_config.pdfs_path / blake3_hash / str(collision_id) / "images"
+        # 将blake3_hash转换为bytes
+        blake3_bytes = bytes.fromhex(blake3_hash)
+        
+        # 使用encode_fname_safe计算路径层级
+        hash_path_list = encode_fname_safe(blake3_bytes, trunc=8, strict=False, maxLevel=3)
+        
+        # 合成路径
+        hash_path = os.path.join(*hash_path_list)
+        images_dir = self.storage_config.pdfs_path / hash_path / "images"
         images_dir.mkdir(parents=True, exist_ok=True)
         return images_dir
     
@@ -55,6 +75,21 @@ class FileManager:
         
         return storage_path
     
+    def get_legacy_storage_path(self, blake3_hash: str, collision_id: int, file_type: str = "pdf") -> Path:
+        """
+        获取旧版本的文件存储路径（向后兼容）
+        """
+        storage_dir = self.storage_config.pdfs_path / blake3_hash / str(collision_id)
+        storage_dir.mkdir(parents=True, exist_ok=True)
+        
+        file_extension = {
+            "pdf": ".pdf",
+            "md": ".md",
+            "txt": ".txt"
+        }.get(file_type, ".bin")
+        
+        return storage_dir / f"{collision_id}{file_extension}"
+
     async def move_file(self, source: Union[str, Path], destination: Union[str, Path]) -> None:
         """异步移动文件"""
         source = Path(source)

@@ -23,12 +23,21 @@ async def download_markdown(blake3_hash: str, collision_id: int):
     try:
         file_path = file_manager.get_storage_path(blake3_hash, collision_id, "md")
         
+        # 如果新路径不存在，尝试旧路径（向后兼容）
+        if not file_path.exists():
+            legacy_path = file_manager.get_legacy_storage_path(blake3_hash, collision_id, "md")
+            if legacy_path.exists():
+                file_path = legacy_path
+                logger.info("Using legacy path for markdown file",
+                           blake3_hash=blake3_hash, collision_id=collision_id)
+        
         if not file_path.exists():
             logger.warning(
-                "Markdown file not found", 
+                "Markdown file not found",
                 blake3_hash=blake3_hash,
                 collision_id=collision_id,
-                file_path=str(file_path)
+                new_path=str(file_manager.get_storage_path(blake3_hash, collision_id, "md")),
+                legacy_path=str(file_manager.get_legacy_storage_path(blake3_hash, collision_id, "md"))
             )
             raise HTTPException(status_code=404, detail="Markdown file not found")
         
@@ -66,12 +75,21 @@ async def download_text(blake3_hash: str, collision_id: int):
     try:
         file_path = file_manager.get_storage_path(blake3_hash, collision_id, "txt")
         
+        # 如果新路径不存在，尝试旧路径（向后兼容）
+        if not file_path.exists():
+            legacy_path = file_manager.get_legacy_storage_path(blake3_hash, collision_id, "txt")
+            if legacy_path.exists():
+                file_path = legacy_path
+                logger.info("Using legacy path for text file",
+                           blake3_hash=blake3_hash, collision_id=collision_id)
+        
         if not file_path.exists():
             logger.warning(
-                "Text file not found", 
+                "Text file not found",
                 blake3_hash=blake3_hash,
                 collision_id=collision_id,
-                file_path=str(file_path)
+                new_path=str(file_manager.get_storage_path(blake3_hash, collision_id, "txt")),
+                legacy_path=str(file_manager.get_legacy_storage_path(blake3_hash, collision_id, "txt"))
             )
             raise HTTPException(status_code=404, detail="Text file not found")
         
@@ -110,13 +128,24 @@ async def download_image(blake3_hash: str, collision_id: int, filename: str):
         images_dir = file_manager.get_images_dir(blake3_hash, collision_id)
         file_path = images_dir / filename
         
+        # 如果新路径不存在，尝试旧路径（向后兼容）
+        if not file_path.exists():
+            legacy_storage_dir = file_manager.storage_config.pdfs_path / blake3_hash / str(collision_id)
+            legacy_images_dir = legacy_storage_dir / "images"
+            legacy_path = legacy_images_dir / filename
+            if legacy_path.exists():
+                file_path = legacy_path
+                logger.info("Using legacy path for image file",
+                           blake3_hash=blake3_hash, collision_id=collision_id, filename=filename)
+        
         if not file_path.exists():
             logger.warning(
-                "Image file not found", 
+                "Image file not found",
                 blake3_hash=blake3_hash,
                 collision_id=collision_id,
                 filename=filename,
-                file_path=str(file_path)
+                new_path=str(images_dir / filename),
+                legacy_path=str(file_manager.storage_config.pdfs_path / blake3_hash / str(collision_id) / "images" / filename)
             )
             raise HTTPException(status_code=404, detail="Image file not found")
         
@@ -176,12 +205,21 @@ async def download_original_pdf(blake3_hash: str, collision_id: int):
     try:
         file_path = file_manager.get_storage_path(blake3_hash, collision_id, "pdf")
         
+        # 如果新路径不存在，尝试旧路径（向后兼容）
+        if not file_path.exists():
+            legacy_path = file_manager.get_legacy_storage_path(blake3_hash, collision_id, "pdf")
+            if legacy_path.exists():
+                file_path = legacy_path
+                logger.info("Using legacy path for PDF file",
+                           blake3_hash=blake3_hash, collision_id=collision_id)
+        
         if not file_path.exists():
             logger.warning(
-                "PDF file not found", 
+                "PDF file not found",
                 blake3_hash=blake3_hash,
                 collision_id=collision_id,
-                file_path=str(file_path)
+                new_path=str(file_manager.get_storage_path(blake3_hash, collision_id, "pdf")),
+                legacy_path=str(file_manager.get_legacy_storage_path(blake3_hash, collision_id, "pdf"))
             )
             raise HTTPException(status_code=404, detail="PDF file not found")
         

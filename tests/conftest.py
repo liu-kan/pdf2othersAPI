@@ -54,7 +54,6 @@ test_app.include_router(status_router)
 test_app.include_router(static_router)
 
 # 模拟权限检查中间件
-from starlette.middleware.base import BaseHTTPMiddleware
 from app.models.api_key import ApiKey
 from app.auth.permissions import Permission
 
@@ -88,80 +87,79 @@ def _build_mock_api_key(
     return api_key
 
 
-class MockAuthMiddleware(BaseHTTPMiddleware):
-    _public_paths = {
-        "/",
-        "/docs",
-        "/redoc",
-        "/openapi.json",
-        "/health",
-        "/auth/permissions"
-    }
+_PUBLIC_PATHS = {
+    "/",
+    "/docs",
+    "/redoc",
+    "/openapi.json",
+    "/health",
+    "/auth/permissions"
+}
 
-    def __init__(self, app):
-        super().__init__(app)
-        self._mock_keys = {
-            "valid-test-key": _build_mock_api_key(
-                key_id="mock-valid-key",
-                name="Valid Test Key",
-                permissions=[
-                    Permission.CONVERT_PDF.value,
-                    Permission.VIEW_STATUS.value
-                ],
-                usage_count=10
-            ),
-            "test-admin-key": _build_mock_api_key(
-                key_id="mock-admin-key",
-                name="Admin Test Key",
-                permissions=[
-                    Permission.CONVERT_PDF.value,
-                    Permission.VIEW_STATUS.value,
-                    Permission.ADMIN_KEYS.value
-                ],
-                usage_count=5
-            ),
-        }
+_MOCK_API_KEYS = {
+    "valid-test-key": _build_mock_api_key(
+        key_id="mock-valid-key",
+        name="Valid Test Key",
+        permissions=[
+            Permission.CONVERT_PDF.value,
+            Permission.VIEW_STATUS.value
+        ],
+        usage_count=10
+    ),
+    "test-admin-key": _build_mock_api_key(
+        key_id="mock-admin-key",
+        name="Admin Test Key",
+        permissions=[
+            Permission.CONVERT_PDF.value,
+            Permission.VIEW_STATUS.value,
+            Permission.ADMIN_KEYS.value
+        ],
+        usage_count=5
+    )
+}
 
-    def _is_public(self, path: str) -> bool:
-        if path in self._public_paths:
+
+def _is_public_path(path: str) -> bool:
+    if path in _PUBLIC_PATHS:
+        return True
+    for public_path in _PUBLIC_PATHS:
+        if public_path.endswith("/") and path.startswith(public_path):
             return True
-        for public_path in self._public_paths:
-            if public_path.endswith("/") and path.startswith(public_path):
-                return True
-        return False
+    return False
 
-    async def dispatch(self, request, call_next):
-        path = request.url.path
 
-        if self._is_public(path):
-            request.state.api_key = None
-            return await call_next(request)
+@test_app.middleware("http")
+async def mock_auth_middleware(request, call_next):
+    print("mock_auth_middleware invoked for", request.url.path)
+    path = request.url.path
 
-        api_key_header = request.headers.get("X-API-Key")
+    if _is_public_path(path):
+        request.state.api_key = None
+        return await call_next(request)
 
-        if not api_key_header:
-            request.state.api_key = None
-            return await call_next(request)
+    api_key_header = request.headers.get("X-API-Key")
 
-        mock_key = self._mock_keys.get(api_key_header)
-        if not mock_key:
-            return JSONResponse(
-                status_code=401,
-                content={
-                    "error": "invalid_api_key",
-                    "message": "无效的API密钥",
-                    "timestamp": datetime.now(timezone.utc).timestamp()
-                }
-            )
+    if not api_key_header:
+        request.state.api_key = None
+        return await call_next(request)
 
-        # Debug log for testing environment
-        request.state.injected_api_key_id = mock_key.id
-        request.state.api_key = mock_key
-        response = await call_next(request)
-        return response
+    mock_key = _MOCK_API_KEYS.get(api_key_header)
+    if not mock_key:
+        return JSONResponse(
+            status_code=401,
+            content={
+                "error": "invalid_api_key",
+                "message": "无效的API密钥",
+                "timestamp": datetime.now(timezone.utc).timestamp()
+            }
+        )
 
-# 添加模拟认证中间件
-test_app.add_middleware(MockAuthMiddleware)
+    request.state.api_key = mock_key
+    request.scope.setdefault("state", {})["api_key"] = mock_key
+    print("State before call_next", request.scope.get("state"))
+    response = await call_next(request)
+    print("State after call_next", request.scope.get("state"))
+    return response
 
 
 @test_app.get("/")
