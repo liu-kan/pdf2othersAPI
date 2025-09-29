@@ -46,3 +46,4 @@ mypy>=1.7.1
 # Testing
 pytest-cov>=4.1.0
 pytest-benchmark>=4.0.0
+aiosqlite

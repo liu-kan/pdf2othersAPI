@@ -4,7 +4,6 @@
 
 -- 启用UUID扩展
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
-CREATE EXTENSION IF NOT EXISTS "pg_crypto";
 
 -- =============================================
 -- 1. 文件记录表 (现有)
@@ -55,7 +54,7 @@ CREATE TABLE IF NOT EXISTS processing_jobs (
 -- 3. API密钥表 (新增)
 -- =============================================
 CREATE TABLE IF NOT EXISTS api_keys (
-    id VARCHAR(36) PRIMARY KEY DEFAULT gen_random_uuid()::text,
+    id VARCHAR(36) PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     key_hash VARCHAR(128) NOT NULL UNIQUE,
     description TEXT,
@@ -163,8 +162,9 @@ CREATE TRIGGER update_api_keys_updated_at
 
 -- 插入默认管理员API密钥
 -- 密钥明文: pdf2others-admin-2024-demo
-INSERT INTO api_keys (name, key_hash, description, permissions) 
+INSERT INTO api_keys (id, name, key_hash, description, permissions) 
 VALUES (
+    'admin-2024-001-demo-uuid-key1234567',
     'admin-default',
     '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewUb9m8Q6tJv6nI6',
     'Default admin API key - MUST change in production environment',
@@ -173,8 +173,9 @@ VALUES (
 
 -- 插入默认转换API密钥
 -- 密钥明文: pdf2others-convert-2024-demo
-INSERT INTO api_keys (name, key_hash, description, permissions, rate_limit_per_hour)
+INSERT INTO api_keys (id, name, key_hash, description, permissions, rate_limit_per_hour)
 VALUES (
+    'convert-2024-002-demo-uuid-key123456',
     'converter-default',
     '$2b$12$8H.xZJ9k3bP9mX2QfO7ZVe5DY6uE3L.tW8rN9cM7fA2jK5hG1sP4',
     'Default converter API key - MUST change in production environment', 
@@ -184,8 +185,9 @@ VALUES (
 
 -- 插入只读API密钥
 -- 密钥明文: pdf2others-readonly-2024-demo
-INSERT INTO api_keys (name, key_hash, description, permissions, rate_limit_per_hour)
+INSERT INTO api_keys (id, name, key_hash, description, permissions, rate_limit_per_hour)
 VALUES (
+    'readonly-2024-003-demo-uuid-key12345',
     'readonly-default',
     '$2b$12$9I.yAK0l4cQ0nY3RgP8AWf6EZ7vF4M.uX9sO0dN8gB3kL6iH2tQ5',
     'Default readonly API key for status checking - MUST change in production environment',

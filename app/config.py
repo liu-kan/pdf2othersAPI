@@ -28,8 +28,9 @@ class StorageConfig(BaseModel):
     """存储配置"""
     pdfs_path: Path = Field(default="/var/lib/pdf2others/storage")
     tmp_trs_dir: Path = Field(default="/tmp/pdf2others")
+    logs_dir: Path = Field(default="logs")
     
-    @validator('pdfs_path', 'tmp_trs_dir')
+    @validator('pdfs_path', 'tmp_trs_dir', 'logs_dir')
     def ensure_path_exists(cls, v):
         """确保路径存在"""
         path = Path(v)
@@ -97,6 +98,7 @@ class Settings(BaseSettings):
     # 存储配置
     pdfs_path: str = Field(default="/var/lib/pdf2others/storage")
     tmp_trs_dir: str = Field(default="/tmp/pdf2others")
+    logs_dir: str = Field(default="logs")
     
     # vLLM配置（保留但不用于认证）
     vllm_api_key: str
@@ -143,7 +145,8 @@ class Settings(BaseSettings):
         """获取存储配置"""
         return StorageConfig(
             pdfs_path=self.pdfs_path,
-            tmp_trs_dir=self.tmp_trs_dir
+            tmp_trs_dir=self.tmp_trs_dir,
+            logs_dir=self.logs_dir
         )
     
     @property

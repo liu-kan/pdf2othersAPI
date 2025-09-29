@@ -2,9 +2,23 @@
 """
 pdf2othersAPI 安装脚本
 """
+import os
 import subprocess
 import sys
 from pathlib import Path
+
+# 加载环境变量
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    # 如果没有python-dotenv，尝试手动读取.env文件
+    env_file = Path('.env')
+    if env_file.exists():
+        for line in env_file.read_text().strip().split('\n'):
+            if line and not line.startswith('#') and '=' in line:
+                key, value = line.split('=', 1)
+                os.environ[key.strip()] = value.strip()
 
 
 def run_command(command, description=""):
@@ -77,10 +91,11 @@ def setup_directories():
     """创建必要的目录"""
     print("\n📁 创建存储目录...")
     
+    # 从环境变量读取目录配置，如果没有则使用默认值
     directories = [
-        Path("/var/lib/pdf2others/storage"),
-        Path("/tmp/pdf2others"),
-        Path("logs")
+        Path(os.getenv('PDFS_PATH', '/var/lib/pdf2others/storage')),
+        Path(os.getenv('TMP_TRS_DIR', '/tmp/pdf2others')),
+        Path(os.getenv('LOGS_DIR', 'logs'))
     ]
     
     for directory in directories:
