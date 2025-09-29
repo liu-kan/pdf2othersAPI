@@ -36,7 +36,7 @@ async def init_database_schema():
 
 
 async def create_default_api_keys():
-    """创建默认API密钥"""
+    """创建默认API密钥（使用固定的演示密钥）"""
     print("🔑 正在创建默认API密钥...")
     
     from app.database import AsyncSessionLocal
@@ -44,7 +44,7 @@ async def create_default_api_keys():
     async with AsyncSessionLocal() as session:
         auth_service = AuthService(session)
         
-        # 默认管理员密钥
+        # 默认管理员密钥（固定明文）
         admin_request = CreateApiKeyRequest(
             name="admin-default",
             description="默认管理员API密钥 - 生产环境必须更改",
@@ -53,14 +53,15 @@ async def create_default_api_keys():
         )
         
         try:
-            admin_key, admin_record = await auth_service.create_api_key(admin_request)
+            admin_key = "pdf2others-admin-2024-demo"
+            _, admin_record = await auth_service.create_fixed_api_key(admin_key, admin_request)
             print(f"✅ 管理员密钥创建成功: {admin_key}")
             print(f"   密钥ID: {admin_record.id}")
             print(f"   权限: {admin_record.get_permissions_list()}")
         except Exception as e:
             print(f"❌ 管理员密钥创建失败: {e}")
         
-        # 默认转换密钥
+        # 默认转换密钥（固定明文）
         converter_request = CreateApiKeyRequest(
             name="converter-default",
             description="默认转换API密钥 - 生产环境必须更改",
@@ -70,7 +71,8 @@ async def create_default_api_keys():
         )
         
         try:
-            converter_key, converter_record = await auth_service.create_api_key(converter_request)
+            converter_key = "pdf2others-convert-2024-demo"
+            _, converter_record = await auth_service.create_fixed_api_key(converter_key, converter_request)
             print(f"✅ 转换密钥创建成功: {converter_key}")
             print(f"   密钥ID: {converter_record.id}")
             print(f"   权限: {converter_record.get_permissions_list()}")
@@ -78,7 +80,7 @@ async def create_default_api_keys():
         except Exception as e:
             print(f"❌ 转换密钥创建失败: {e}")
         
-        # 只读密钥
+        # 只读密钥（固定明文）
         readonly_request = CreateApiKeyRequest(
             name="readonly-default",
             description="默认只读API密钥 - 仅用于状态查询",
@@ -88,7 +90,8 @@ async def create_default_api_keys():
         )
         
         try:
-            readonly_key, readonly_record = await auth_service.create_api_key(readonly_request)
+            readonly_key = "pdf2others-readonly-2024-demo"
+            _, readonly_record = await auth_service.create_fixed_api_key(readonly_key, readonly_request)
             print(f"✅ 只读密钥创建成功: {readonly_key}")
             print(f"   密钥ID: {readonly_record.id}")
             print(f"   权限: {readonly_record.get_permissions_list()}")
@@ -146,7 +149,11 @@ async def show_usage_instructions():
     print("1. 更新.env文件中的数据库配置")
     print("2. 启动应用: python main.py")
     print("3. 访问API文档: http://localhost:8000/docs")
-    print("4. 使用上述API密钥进行测试")
+    print("4. 使用下列API密钥进行测试")
+    print("\n🔑 可用的API密钥:")
+    print("- 管理员密钥: pdf2others-admin-2024-demo")
+    print("- 转换密钥: pdf2others-convert-2024-demo")
+    print("- 只读密钥: pdf2others-readonly-2024-demo")
     print("\n⚠️  安全提醒:")
     print("- 生产环境中请立即更改默认API密钥")
     print("- 定期轮换API密钥")
@@ -155,6 +162,11 @@ async def show_usage_instructions():
     print("\n📚 API密钥使用方法:")
     print("在请求头中添加: X-API-Key: <your-api-key>")
     print("或在Authorization头中添加: Bearer <your-api-key>")
+    print("\n📦 快速测试命令:")
+    print('curl -X POST "http://localhost:8000/api/v1/convert" \\\\')
+    print('  -H "X-API-Key: pdf2others-convert-2024-demo" \\\\')
+    print('  -F "file=@your-document.pdf" \\\\')
+    print('  -F "output_format=both"')
     print("="*60)
 
 

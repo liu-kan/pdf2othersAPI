@@ -69,7 +69,8 @@ class APIKeyAuthMiddleware(BaseHTTPMiddleware):
         
         # 验证API Key
         try:
-            async for db_session in get_database_session():
+            from app.database import AsyncSessionLocal
+            async with AsyncSessionLocal() as db_session:
                 auth_service = AuthService(db_session)
                 key_record = await auth_service.validate_api_key(api_key)
                 
@@ -104,6 +105,7 @@ class APIKeyAuthMiddleware(BaseHTTPMiddleware):
                     time.time() - start_time
                 )
                 
+                await db_session.commit()
                 return response
                 
         except Exception as e:
@@ -126,9 +128,12 @@ class APIKeyAuthMiddleware(BaseHTTPMiddleware):
         if path in self.public_paths:
             return True
         
-        # 路径前缀匹配
+        # 路径前缀匹配（但要排除根路径）
         for public_path in self.public_paths:
-            if public_path.endswith("/") and path.startswith(public_path):
+            if public_path == "/":
+                # 根路径只精确匹配
+                continue
+            elif public_path.endswith("/") and path.startswith(public_path):
                 return True
             elif path.startswith(public_path + "/"):
                 return True

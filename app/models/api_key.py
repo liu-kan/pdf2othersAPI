@@ -73,7 +73,17 @@ class ApiKey(Base):
         """检查密钥是否已过期"""
         if self.expires_at is None:
             return False
-        return datetime.utcnow() > self.expires_at
+        
+        from datetime import timezone
+        # 确保两个时间都有时区信息
+        now = datetime.now(timezone.utc)
+        if self.expires_at.tzinfo is None:
+            # 如果数据库中的时间没有时区，假设为UTC
+            expires_at = self.expires_at.replace(tzinfo=timezone.utc)
+        else:
+            expires_at = self.expires_at
+            
+        return now > expires_at
     
     @property
     def is_valid(self) -> bool:

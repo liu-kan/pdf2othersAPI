@@ -73,6 +73,47 @@ class AuthService:
         await self.db.refresh(db_key)
         
         return api_key, db_key
+
+    async def create_fixed_api_key(
+        self, 
+        plain_key: str,
+        request: CreateApiKeyRequest
+    ) -> Tuple[str, ApiKey]:
+        """创建指定明文的API密钥（用于演示和测试）
+        
+        Args:
+            plain_key: 指定的明文密钥
+            request: 创建请求
+            
+        Returns:
+            Tuple[str, ApiKey]: (明文密钥, 密钥记录)
+        """
+        key_hash = self._hash_api_key(plain_key)
+        
+        # 计算过期时间
+        expires_at = None
+        if request.expires_days:
+            expires_at = datetime.utcnow() + timedelta(days=request.expires_days)
+        
+        # 标准化权限
+        permissions = normalize_permissions(request.permissions or [])
+        
+        # 创建数据库记录
+        db_key = ApiKey(
+            id=str(uuid.uuid4()),
+            name=request.name,
+            key_hash=key_hash,
+            description=request.description,
+            expires_at=expires_at,
+            permissions=self._serialize_permissions(permissions),
+            rate_limit_per_hour=request.rate_limit_per_hour
+        )
+        
+        self.db.add(db_key)
+        await self.db.flush()
+        await self.db.refresh(db_key)
+        
+        return plain_key, db_key
     
     async def validate_api_key(self, api_key: str) -> Optional[ApiKey]:
         """验证API密钥
@@ -83,26 +124,24 @@ class AuthService:
         Returns:
             Optional[ApiKey]: 密钥记录，如果无效则返回None
         """
-        key_hash = self._hash_api_key(api_key)
-        
-        stmt = select(ApiKey).where(
-            and_(
-                ApiKey.key_hash == key_hash,
-                ApiKey.is_active == True
-            )
-        )
-        
+        # 获取所有活跃的API密钥
+        stmt = select(ApiKey).where(ApiKey.is_active == True)
         result = await self.db.execute(stmt)
-        db_key = result.scalar_one_or_none()
+        active_keys = result.scalars().all()
         
-        if not db_key:
-            return None
+        # 逐个验证密钥哈希
+        for key_record in active_keys:
+            try:
+                if bcrypt.checkpw(api_key.encode('utf-8'), key_record.key_hash.encode('utf-8')):
+                    # 检查是否过期
+                    if key_record.is_expired:
+                        return None
+                    return key_record
+            except Exception:
+                # 如果哈希验证失败，继续下一个
+                continue
         
-        # 检查是否过期
-        if db_key.is_expired:
-            return None
-        
-        return db_key
+        return None
     
     async def get_api_key_by_id(self, key_id: str) -> Optional[ApiKey]:
         """根据ID获取API密钥

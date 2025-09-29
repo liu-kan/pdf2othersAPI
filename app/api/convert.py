@@ -171,8 +171,8 @@ async def _perform_conversion(
         # 创建处理任务记录
         md_job = ProcessingJob(
             file_record_id=file_record.id,
-            job_type=JobType.PDF_TO_MD,
-            status=JobStatus.IN_PROGRESS
+            job_type=JobType.PDF_TO_MD.value,
+            status=JobStatus.IN_PROGRESS.value
         )
         md_job.mark_started()
         db.add(md_job)
@@ -221,8 +221,8 @@ async def _perform_conversion(
             
             txt_job = ProcessingJob(
                 file_record_id=file_record.id,
-                job_type=JobType.MD_TO_TXT,
-                status=JobStatus.IN_PROGRESS
+                job_type=JobType.MD_TO_TXT.value,
+                status=JobStatus.IN_PROGRESS.value
             )
             txt_job.mark_started()
             db.add(txt_job)

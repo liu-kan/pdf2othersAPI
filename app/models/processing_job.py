@@ -5,7 +5,8 @@ from datetime import datetime
 from enum import Enum
 from typing import Optional, Dict, Any
 
-from sqlalchemy import DateTime, ForeignKey, Integer, String, Text, Enum as SQLEnum, JSON
+from sqlalchemy import DateTime, ForeignKey, Integer, String, Text, JSON, TypeDecorator
+from sqlalchemy.dialects.postgresql import ENUM
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
 
@@ -28,6 +29,26 @@ class JobStatus(str, Enum):
     CANCELLED = "cancelled"
 
 
+class EnumAsString(TypeDecorator):
+    """将枚举值转换为字符串的类型转换器"""
+    impl = String
+    cache_ok = True
+    
+    def __init__(self, enum_class, *args, **kwargs):
+        self.enum_class = enum_class
+        super().__init__(*args, **kwargs)
+    
+    def process_bind_param(self, value, dialect):
+        if value is not None:
+            return value.value if hasattr(value, 'value') else str(value)
+        return value
+    
+    def process_result_value(self, value, dialect):
+        if value is not None:
+            return self.enum_class(value)
+        return value
+
+
 class ProcessingJob(Base):
     """处理任务模型"""
     __tablename__ = "processing_jobs"
@@ -44,11 +65,11 @@ class ProcessingJob(Base):
     )
     
     # 任务信息
-    job_type: Mapped[JobType] = mapped_column(SQLEnum(JobType), nullable=False)
-    status: Mapped[JobStatus] = mapped_column(
-        SQLEnum(JobStatus), 
+    job_type: Mapped[str] = mapped_column(String(50), nullable=False)
+    status: Mapped[str] = mapped_column(
+        String(20), 
         nullable=False, 
-        default=JobStatus.PENDING,
+        default="pending",
         index=True
     )
     
@@ -100,19 +121,19 @@ class ProcessingJob(Base):
     
     def mark_started(self) -> None:
         """标记任务开始"""
-        self.status = JobStatus.IN_PROGRESS
+        self.status = JobStatus.IN_PROGRESS.value
         self.started_at = datetime.utcnow()
     
     def mark_completed(self, metadata: Optional[Dict[str, Any]] = None) -> None:
         """标记任务完成"""
-        self.status = JobStatus.COMPLETED
+        self.status = JobStatus.COMPLETED.value
         self.completed_at = datetime.utcnow()
         if metadata:
             self.job_metadata = {**(self.job_metadata or {}), **metadata}
     
     def mark_failed(self, error_message: str, metadata: Optional[Dict[str, Any]] = None) -> None:
         """标记任务失败"""
-        self.status = JobStatus.FAILED
+        self.status = JobStatus.FAILED.value
         self.completed_at = datetime.utcnow()
         self.error_message = error_message
         if metadata:

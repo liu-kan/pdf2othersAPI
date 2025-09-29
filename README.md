@@ -63,12 +63,70 @@ python3 main.py
 - Swagger UI: http://localhost:8000/docs
 - ReDoc: http://localhost:8000/redoc
 
+## 🔑 获取API密钥
+
+项目初始化后会自动创建默认的API密钥，你可以通过以下方式获取：
+
+### 查看默认密钥
+
+运行数据库初始化脚本后，会显示默认API密钥信息：
+
+```bash
+python3 init_database.py
+```
+
+### 默认密钥（仅用于开发测试）
+
+- **管理员密钥**: `pdf2others-admin-2024-demo` 
+- **转换密钥**: `pdf2others-convert-2024-demo`
+- **只读密钥**: `pdf2others-readonly-2024-demo`
+
+⚠️ **安全提醒**：这些是演示密钥，生产环境中必须立即更改！
+
+### 创建新密钥
+
+```bash
+# 使用管理工具
+python3 tools/api_key_manager.py create
+
+# 或使用API（需要admin权限）
+curl -X POST "http://localhost:8000/auth/keys" \
+  -H "X-API-Key: pdf2others-admin-2024-demo" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "my-converter-key",
+    "description": "我的转换密钥",
+    "permissions": ["convert:pdf", "status:view"],
+    "expires_days": 30,
+    "rate_limit_per_hour": 100
+  }'
+```
+
 ## 🔧 主要端点
 
 ### 转换 PDF
 
+**注意：所有API调用都需要认证**。使用以下任一方式提供API密钥：
+
+**方式1：使用 X-API-Key 请求头（推荐）**
 ```bash
 curl -X POST "http://localhost:8000/api/v1/convert" \
+  -H "X-API-Key: your-api-key-here" \
+  -F "file=@document.pdf" \
+  -F "output_format=both"
+```
+
+**方式2：使用 Authorization Bearer 头**
+```bash
+curl -X POST "http://localhost:8000/api/v1/convert" \
+  -H "Authorization: Bearer your-api-key-here" \
+  -F "file=@document.pdf" \
+  -F "output_format=both"
+```
+
+**方式3：使用查询参数**
+```bash
+curl -X POST "http://localhost:8000/api/v1/convert?api_key=your-api-key-here" \
   -F "file=@document.pdf" \
   -F "output_format=both"
 ```
@@ -77,19 +135,86 @@ curl -X POST "http://localhost:8000/api/v1/convert" \
 
 ```bash
 # 下载 Markdown
-curl "http://localhost:8000/md/{hash}/{collision_id}.md"
+curl "http://localhost:8000/md/{hash}/{collision_id}.md" \
+  -H "X-API-Key: your-api-key-here"
 
 # 下载 TXT
-curl "http://localhost:8000/txt/{hash}/{collision_id}.txt"
+curl "http://localhost:8000/txt/{hash}/{collision_id}.txt" \
+  -H "X-API-Key: your-api-key-here"
 
 # 下载图片
-curl "http://localhost:8000/images/{hash}/{collision_id}/{filename}"
+curl "http://localhost:8000/images/{hash}/{collision_id}/{filename}" \
+  -H "X-API-Key: your-api-key-here"
 ```
 
 ### 健康检查
 
 ```bash
 curl "http://localhost:8000/health"
+```
+
+## 📖 API文档
+
+启动服务后，访问以下地址查看 API 文档：
+
+- Swagger UI: http://localhost:8000/docs
+- ReDoc: http://localhost:8000/redoc
+
+## 🔐 API认证说明
+
+### 认证方式
+
+本API使用API密钥进行认证，支持三种方式提供密钥：
+
+1. **X-API-Key 请求头**（推荐）：
+   ```bash
+   -H "X-API-Key: your-api-key-here"
+   ```
+
+2. **Authorization Bearer 头**：
+   ```bash
+   -H "Authorization: Bearer your-api-key-here"
+   ```
+
+3. **查询参数**：
+   ```bash
+   "?api_key=your-api-key-here"
+   ```
+
+### 权限系统
+
+API密钥具有不同的权限级别：
+
+- `convert:pdf` - PDF转换权限
+- `status:view` - 查看任务状态权限
+- `files:manage` - 文件管理权限
+- `admin:keys` - 管理API密钥权限
+- `admin:*` - 完全管理权限
+
+### 公开端点
+
+以下端点无需认证：
+- `/` - 首页
+- `/health` - 健康检查
+- `/info` - 系统信息
+- `/version` - 版本信息
+- `/docs` - API文档
+- `/redoc` - ReDoc文档
+
+### 快速测试示例
+
+使用默认的转换密钥进行快速测试：
+
+```bash
+# 使用默认转换密钥测试PDF转换
+curl -X POST "http://localhost:8000/api/v1/convert" \
+  -H "X-API-Key: pdf2others-convert-2024-demo" \
+  -F "file=@your-document.pdf" \
+  -F "output_format=both"
+
+# 查看当前密钥信息
+curl "http://localhost:8000/auth/me" \
+  -H "X-API-Key: pdf2others-convert-2024-demo"
 ```
 
 ## 🏗 架构设计
