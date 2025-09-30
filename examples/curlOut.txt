@@ -1,0 +1,227 @@
+curl -X POST "http://localhost:8000/api/v1/convert" -H "X-API-Key: FTLb1T12DALL39kZqCVoY/FiPxvcQHSCPPoooHKoYDQ" -F "file=@西藏被子植物新资料_origin.pdf" -F "output_format=both" |jq|tee curlOut.txt
+cat curlOut.txt
+{
+  "status": "success",
+  "task_id": "a38c3448-9c8e-4a0c-8e0d-93f97ee79445",
+  "file_hash": "4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8",
+  "collision_id": 0,
+  "results": {
+    "markdown": {
+      "url": "http://localhost:8000/md/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0.md",
+      "size": 36528
+    },
+    "txt": {
+      "url": "http://localhost:8000/txt/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0.txt",
+      "size": 31966
+    }
+  },
+  "images": [
+    {
+      "filename": "baccb6cbb5b132390903e863ac02901b6fede69dd2918fb36c9fc2c500988440.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/baccb6cbb5b132390903e863ac02901b6fede69dd2918fb36c9fc2c500988440.jpg",
+      "size": 11941
+    },
+    {
+      "filename": "9d5ccf8cb11d63e9d97cbc49152d19c7f34512ad6d80b962938cdc06ca09b730.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/9d5ccf8cb11d63e9d97cbc49152d19c7f34512ad6d80b962938cdc06ca09b730.jpg",
+      "size": 104898
+    },
+    {
+      "filename": "d6346dbbae46ff0ac9ef4028ab368368141ffdcc4b7387e73090ef4b4d950dfd.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/d6346dbbae46ff0ac9ef4028ab368368141ffdcc4b7387e73090ef4b4d950dfd.jpg",
+      "size": 54469
+    },
+    {
+      "filename": "d5c208492d26c471d07613a35d9ba4a495c2c41f900bb5db3d1bb3626809e220.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/d5c208492d26c471d07613a35d9ba4a495c2c41f900bb5db3d1bb3626809e220.jpg",
+      "size": 52600
+    },
+    {
+      "filename": "13cce2049b3c167d4ff494d44240da2892a0dd7d28e8453d415707638d8a3660.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/13cce2049b3c167d4ff494d44240da2892a0dd7d28e8453d415707638d8a3660.jpg",
+      "size": 23052
+    },
+    {
+      "filename": "4d15b13133d0d8c0043bb86fb54618206679174c9ed5ffdedf35e3322faef7fe.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/4d15b13133d0d8c0043bb86fb54618206679174c9ed5ffdedf35e3322faef7fe.jpg",
+      "size": 10556
+    },
+    {
+      "filename": "7cb431fd0bfc81e82f1c533905e9b88f1d8c8927cb68ae726a6e2ff14be50434.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/7cb431fd0bfc81e82f1c533905e9b88f1d8c8927cb68ae726a6e2ff14be50434.jpg",
+      "size": 11703
+    },
+    {
+      "filename": "1cef6c13cf434f64b27083fc691846e42cc0dcdb7fd482a943db28de846de5b7.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/1cef6c13cf434f64b27083fc691846e42cc0dcdb7fd482a943db28de846de5b7.jpg",
+      "size": 5363
+    },
+    {
+      "filename": "d853a8ca516b2a739f2bb1a76584cdd1e15a6782e94ba9bc76d754f104a134bc.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/d853a8ca516b2a739f2bb1a76584cdd1e15a6782e94ba9bc76d754f104a134bc.jpg",
+      "size": 121404
+    },
+    {
+      "filename": "88476cfff3f2468d932e3848d0bb0ff5dd52399f9cdc46a897ea4517fee7d4c8.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/88476cfff3f2468d932e3848d0bb0ff5dd52399f9cdc46a897ea4517fee7d4c8.jpg",
+      "size": 13638
+    },
+    {
+      "filename": "31195ff619350d9c2728f98937697a1a7066e1652d5d80933d6c7633ce4a028a.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/31195ff619350d9c2728f98937697a1a7066e1652d5d80933d6c7633ce4a028a.jpg",
+      "size": 14248
+    },
+    {
+      "filename": "8998338ff3638dd274dddacedd6fd0cb7ee5df202d6716529cd739d4840b39a1.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/8998338ff3638dd274dddacedd6fd0cb7ee5df202d6716529cd739d4840b39a1.jpg",
+      "size": 9884
+    },
+    {
+      "filename": "7a5ec5cd6ed8455eceb54dfb900ae96ec8f4601d672029e942d2741c8feabf49.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/7a5ec5cd6ed8455eceb54dfb900ae96ec8f4601d672029e942d2741c8feabf49.jpg",
+      "size": 77142
+    },
+    {
+      "filename": "f7303f0553120f87fa1971efc73b68284645896a07f6672ec1ba70011553b96d.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/f7303f0553120f87fa1971efc73b68284645896a07f6672ec1ba70011553b96d.jpg",
+      "size": 22563
+    },
+    {
+      "filename": "576fb7c88f951e468f0567da1598b0369e8d42cf47934a1989111022699c82b9.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/576fb7c88f951e468f0567da1598b0369e8d42cf47934a1989111022699c82b9.jpg",
+      "size": 5962
+    },
+    {
+      "filename": "68c993b9f3bc4c9e100bbc91e4fb536eb1e3e8cb01ca7f314b0cdbce3d4531d0.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/68c993b9f3bc4c9e100bbc91e4fb536eb1e3e8cb01ca7f314b0cdbce3d4531d0.jpg",
+      "size": 25277
+    },
+    {
+      "filename": "4be4a4855719fd853e26973c3578c0c3a6c839ee738fafcb6f7b4e7edde60fe9.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/4be4a4855719fd853e26973c3578c0c3a6c839ee738fafcb6f7b4e7edde60fe9.jpg",
+      "size": 35967
+    },
+    {
+      "filename": "506c5e82c30e85096cc5c1062e40b1d165cc5616c07d5dfc70ab513d6223e39b.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/506c5e82c30e85096cc5c1062e40b1d165cc5616c07d5dfc70ab513d6223e39b.jpg",
+      "size": 5754
+    },
+    {
+      "filename": "2e8e1e840ecf2f25be8bf2d893a3bb63decf56e8cd1b2ba91c2c91bbb8d20b31.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/2e8e1e840ecf2f25be8bf2d893a3bb63decf56e8cd1b2ba91c2c91bbb8d20b31.jpg",
+      "size": 8081
+    },
+    {
+      "filename": "2a3cef79c99ecd63605688a84fb5216443e559662d158909c53ef158dffb183e.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/2a3cef79c99ecd63605688a84fb5216443e559662d158909c53ef158dffb183e.jpg",
+      "size": 10671
+    },
+    {
+      "filename": "6c83c8d51e80c46131e253d3d1be7a764af8f13913dc04f00b926ebf93741acd.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/6c83c8d51e80c46131e253d3d1be7a764af8f13913dc04f00b926ebf93741acd.jpg",
+      "size": 39547
+    },
+    {
+      "filename": "c91662b9263426287d75ae427b32db338fc98b6191b6df3ebf7ffb13ba441752.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/c91662b9263426287d75ae427b32db338fc98b6191b6df3ebf7ffb13ba441752.jpg",
+      "size": 9835
+    },
+    {
+      "filename": "5d1be8bc28ff43b1fbcbd9a88c58789a2f42f9985af9e29537edd187c27abcdb.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/5d1be8bc28ff43b1fbcbd9a88c58789a2f42f9985af9e29537edd187c27abcdb.jpg",
+      "size": 10719
+    },
+    {
+      "filename": "e1f7e3912c054cd93a9f4a21320a2def0867365e3e110e1f531a456b398f0d35.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/e1f7e3912c054cd93a9f4a21320a2def0867365e3e110e1f531a456b398f0d35.jpg",
+      "size": 8364
+    },
+    {
+      "filename": "8e46d7fa213c1cc4f2efce6f2eabbdb0be2406a764a6bbc34bce7f5443d44761.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/8e46d7fa213c1cc4f2efce6f2eabbdb0be2406a764a6bbc34bce7f5443d44761.jpg",
+      "size": 70773
+    },
+    {
+      "filename": "2dcd421aa26cb64d0fab549f7313fc7d7969323302274c00b5e04a579b03fb35.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/2dcd421aa26cb64d0fab549f7313fc7d7969323302274c00b5e04a579b03fb35.jpg",
+      "size": 5938
+    },
+    {
+      "filename": "b1b94b7fc68f12d81fb333cec2a25787afc34856edd3329944b04f229b02b30d.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/b1b94b7fc68f12d81fb333cec2a25787afc34856edd3329944b04f229b02b30d.jpg",
+      "size": 4714
+    },
+    {
+      "filename": "25b77507822b82309979eb314bd448b7709d60a21ab0cea18d27556f179b75bb.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/25b77507822b82309979eb314bd448b7709d60a21ab0cea18d27556f179b75bb.jpg",
+      "size": 8692
+    },
+    {
+      "filename": "fdae651ce81b21d6b8f16f996abbe837956f04781be7d7036517ec9d8c1f8cd7.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/fdae651ce81b21d6b8f16f996abbe837956f04781be7d7036517ec9d8c1f8cd7.jpg",
+      "size": 5428
+    },
+    {
+      "filename": "0a2709c76e7261a56fe2e9187a18ee9d93291201a40cc8eceaabfd7bf44c6a7d.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/0a2709c76e7261a56fe2e9187a18ee9d93291201a40cc8eceaabfd7bf44c6a7d.jpg",
+      "size": 32363
+    },
+    {
+      "filename": "ce4f847a9459ca8224e6a605b4682764c91891fe83cd1cecb4d4b22ea38e7b14.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/ce4f847a9459ca8224e6a605b4682764c91891fe83cd1cecb4d4b22ea38e7b14.jpg",
+      "size": 31391
+    },
+    {
+      "filename": "525e7124bdd62be1a49db6a3619acfc699fd6ce8593c870f8273f16e23243d9b.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/525e7124bdd62be1a49db6a3619acfc699fd6ce8593c870f8273f16e23243d9b.jpg",
+      "size": 16112
+    },
+    {
+      "filename": "b8c8bc0ab2074af00db90b9037b934433ee38484454a59aa54b7bee53cb76e04.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/b8c8bc0ab2074af00db90b9037b934433ee38484454a59aa54b7bee53cb76e04.jpg",
+      "size": 11344
+    },
+    {
+      "filename": "55ab0565b851a2bba70cc3d59da52e3751d86ea7c4c55469d88b008e21328d4b.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/55ab0565b851a2bba70cc3d59da52e3751d86ea7c4c55469d88b008e21328d4b.jpg",
+      "size": 7416
+    },
+    {
+      "filename": "01e2abe1c8223866cbc2f8346e0c719384efd0c0cf3bf85765f20e26c4c8568d.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/01e2abe1c8223866cbc2f8346e0c719384efd0c0cf3bf85765f20e26c4c8568d.jpg",
+      "size": 15664
+    },
+    {
+      "filename": "fa4ec64567c5ce184d396dfb70c0a8cae7a5c5ae5da53e8422771e446e6adbc4.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/fa4ec64567c5ce184d396dfb70c0a8cae7a5c5ae5da53e8422771e446e6adbc4.jpg",
+      "size": 20794
+    },
+    {
+      "filename": "f036b5f07215113ac0364d3be23fe1875861125992623cd47f48fd54a4186d5e.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/f036b5f07215113ac0364d3be23fe1875861125992623cd47f48fd54a4186d5e.jpg",
+      "size": 27028
+    },
+    {
+      "filename": "473077f95678a01000ac70400625ed1a2f8a45eab36f539517403b4b15eea165.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/473077f95678a01000ac70400625ed1a2f8a45eab36f539517403b4b15eea165.jpg",
+      "size": 12012
+    },
+    {
+      "filename": "6603d06735c3d095cf083038055281addce09a4e10cc8db5c55e497fddf523dc.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/6603d06735c3d095cf083038055281addce09a4e10cc8db5c55e497fddf523dc.jpg",
+      "size": 6809
+    },
+    {
+      "filename": "c158fa01ce9839f94e0210c427694a4c56f9c59fc67a9f0bdc337c964f8deb12.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/c158fa01ce9839f94e0210c427694a4c56f9c59fc67a9f0bdc337c964f8deb12.jpg",
+      "size": 20611
+    },
+    {
+      "filename": "d5d22ff395026147f070d1727b0c88600eb192a4fed7c7ad48b7af2e64362e2e.jpg",
+      "url": "http://localhost:8000/images/4ea10fa3f848328863dcc0521800d5bfb85ea6247de4ddeb1461a670a7d491b8/0/d5d22ff395026147f070d1727b0c88600eb192a4fed7c7ad48b7af2e64362e2e.jpg",
+      "size": 4075
+    }
+  ],
+  "processing_time": 0.012582,
+  "created_at": "2025-09-30T06:32:38.458939"
+}

@@ -1,0 +1,25 @@
+# HTTP客户端
+requests>=2.31.0
+
+# 命令行参数解析
+click>=8.1.7
+
+# 进度条显示
+tqdm>=4.66.1
+
+# 日志管理
+structlog>=23.2.0
+colorama>=0.4.6
+
+# 测试框架
+pytest>=7.4.4
+pytest-asyncio>=0.21.1
+pytest-mock>=3.12.0
+
+# 代码质量工具
+black>=23.12.1
+flake8>=6.1.0
+mypy>=1.8.0
+
+# HTTP重试和适配器
+urllib3>=2.0.0
