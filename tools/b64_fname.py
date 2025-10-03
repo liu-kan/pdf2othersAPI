@@ -173,8 +173,9 @@ if __name__ == '__main__':
     d256 = hashlib.sha256(os.urandom(55)).digest()
     trunc = 8
     print("=== 256-bit (43 chars) ===")
+    print("d256 hex:", d256.hex())
     print("left+strict :", encode_fname_safe(d256, trunc=trunc, strict=True))
-    print("left+noLimit:", encode_fname_safe(d256, trunc=trunc, strict=False,maxLevel=3))
+    print("left+noLimit:", encode_fname_safe(d256, trunc=trunc, strict=False,maxLevel=1))
     print("right+strict:", encode_fname_safe(d256, trunc=trunc, direction='right', strict=True))
     print("left+maxL=3 :", encode_fname_safe(d256, trunc=trunc, maxLevel=3, strict=True))
     print("file hash: ", encode_fname_safe(d256,trunc=5,maxLevel=4))

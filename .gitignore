@@ -181,3 +181,6 @@ static/txt/
 static/images/
 
 .kilocode*
+
+**/.pdf2others_state.json
+**/.pdf2others_backups

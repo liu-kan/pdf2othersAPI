@@ -3,6 +3,7 @@
 """
 
 import click
+from pathlib import Path
 from typing import List
 from config import ClientConfig, load_config_from_env
 from exceptions import ConfigurationError
@@ -109,18 +110,30 @@ def cli(api_key: str, api_url: str, directories: tuple, recursive: bool,
 def parse_args() -> ClientConfig:
     """
     解析命令行参数
-    
+
     Returns:
         客户端配置对象
-        
+
     Raises:
         click.Abort: 当参数解析失败时
     """
     try:
-        return cli(standalone_mode=False)
+        result = cli(standalone_mode=False)
+    except click.exceptions.Exit as e:
+        # Click 在处理 --help 或 --version 时会通过 Exit 退出
+        raise SystemExit(e.exit_code)
     except click.ClickException as e:
         e.show()
         raise click.Abort()
+    
+    # 当 Click 在非 standalone 模式下处理帮助时会返回退出码（int）
+    if isinstance(result, int):
+        raise SystemExit(result)
+
+    if result is None:
+        raise SystemExit(0)
+
+    return result
 
 
 @click.group()

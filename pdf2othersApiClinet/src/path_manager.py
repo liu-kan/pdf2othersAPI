@@ -1,27 +1,37 @@
-"""
-输出路径管理模块
-"""
+"""输出路径管理模块"""
 
 import os
 import re
+import sys
 from pathlib import Path
 from typing import Optional, List
+
 from config import ClientConfig
 from exceptions import FileSystemError, ValidationError
+
+
+# 将项目根目录下的 tools 添加到搜索路径，以便加载 b64_fname
+TOOLS_DIR = Path(__file__).resolve().parents[2] / "tools"
+if TOOLS_DIR.exists() and str(TOOLS_DIR) not in sys.path:
+    sys.path.append(str(TOOLS_DIR))
+
+from b64_fname import encode_fname_safe  # noqa: E402
 
 
 class PathManager:
     """路径管理器"""
     
+    HASH_TRUNC = 40
+
     def __init__(self, config: ClientConfig):
         self.config = config
         self.base_output_path = Path(config.output_path)
         self.mode = config.get_output_mode()
-        
+
         # 确保输出目录存在
         if not config.dry_run:
             self.ensure_directory_exists(self.base_output_path)
-    
+
     def get_output_path(self, source_pdf_path: Path, source_base_dir: str, 
                        file_hash: str, collision_id: int, file_type: str, 
                        image_filename: str = None) -> Path:
@@ -41,16 +51,23 @@ class PathManager:
         """
         if self.mode == "flat":
             return self._get_flat_path(file_hash, collision_id, file_type, image_filename)
-        else:
-            return self._get_structured_path(source_pdf_path, source_base_dir, 
-                                           file_hash, collision_id, file_type, image_filename)
-    
+        return self._get_structured_path(
+            source_pdf_path,
+            source_base_dir,
+            file_hash,
+            collision_id,
+            file_type,
+            image_filename,
+        )
+
     def _get_flat_path(self, file_hash: str, collision_id: int, 
                       file_type: str, image_filename: str = None) -> Path:
         """获取平铺模式的输出路径"""
-        filename = self.generate_filename(file_hash, collision_id, file_type, image_filename)
-        return self.base_output_path / filename
-    
+        relative_path = self.generate_filename(
+            file_hash, collision_id, file_type, image_filename
+        )
+        return self.base_output_path / relative_path
+
     def _get_structured_path(self, source_pdf_path: Path, source_base_dir: str,
                            file_hash: str, collision_id: int, file_type: str, 
                            image_filename: str = None) -> Path:
@@ -62,36 +79,98 @@ class PathManager:
             relative_path = source_full.relative_to(source_base)
         except ValueError:
             # 如果文件不在源目录下，使用文件名
-            relative_path = source_pdf_path.name
-        
+            relative_path = Path(source_pdf_path.name)
+
+        if not isinstance(relative_path, Path):
+            relative_path = Path(relative_path)
+
         # 构建输出目录结构
         output_dir = self.base_output_path / relative_path.parent
-        
-        # 生成文件名
-        filename = self.generate_filename(file_hash, collision_id, file_type, image_filename)
-        
-        return output_dir / filename
-    
+
+        # 生成文件相对路径
+        relative_path = self.generate_filename(
+            file_hash, collision_id, file_type, image_filename
+        )
+
+        return output_dir / relative_path
+
     def generate_filename(self, file_hash: str, collision_id: int, 
-                         file_type: str, image_filename: str = None) -> str:
+                         file_type: str, image_filename: str = None) -> Path:
         """
-        生成输出文件名
-        
+        生成输出文件的相对路径
+
         Args:
             file_hash: 文件哈希值
             collision_id: 冲突ID
             file_type: 文件类型
             image_filename: 图片原始文件名
-            
+
         Returns:
-            生成的文件名
+            生成的相对路径
         """
+        hash_path = self._build_hash_path(file_hash)
+
         if file_type == "jpg" and image_filename:
             # 图片文件格式: {file_hash}-{image_filename}.jpg
-            return f"{file_hash}-{image_filename}"
+            image_name = self.sanitize_filename(image_filename)
+            return hash_path / "images" / image_name
+
+        if file_type == "txt":
+            return self._build_txt_path(hash_path, collision_id)
+
+        # 文档文件格式: {collision_id}.{ext}
+        return hash_path / f"{collision_id}.{file_type}"
+
+    def _build_hash_path(self, file_hash: str) -> Path:
+        """根据文件哈希构建安全的相对目录路径"""
+        hash_bytes = self._decode_file_hash(file_hash)
+        parts = encode_fname_safe(
+            hash_bytes,
+            trunc=self.HASH_TRUNC,
+            strict=False,
+            maxLevel=1,
+        )
+
+        # encode_fname_safe 可能返回字符串或字符串列表
+        if isinstance(parts, list):
+            clean_parts = [self.sanitize_filename(p) for p in parts if p]
+            return Path(*clean_parts)
+
+        if isinstance(parts, str):
+            return Path(self.sanitize_filename(parts))
+
+        raise ValidationError("无法生成安全的文件哈希路径")
+
+    def _build_txt_path(self, hash_path: Path, collision_id: int) -> Path:
+        """生成TXT文件路径: {c_file_hash}-{collision_id}.txt"""
+        if not hash_path.parts:
+            hash_name = "hash"
+            parent = Path(".")
         else:
-            # 文档文件格式: {file_hash}-{collision_id}.{ext}
-            return f"{file_hash}-{collision_id}.{file_type}"
+            hash_name = hash_path.name
+            parent = hash_path.parent
+
+        txt_name = f"{hash_name}-{collision_id}.txt"
+        txt_name = self.sanitize_filename(txt_name)
+
+        if parent == Path("."):
+            return Path(txt_name)
+
+        return parent / txt_name
+
+    def _decode_file_hash(self, file_hash: str) -> bytes:
+        """将文件哈希字符串转换为字节"""
+        file_hash = file_hash.strip()
+
+        if not file_hash:
+            raise ValidationError("文件哈希值不能为空")
+
+        # 优先尝试按照十六进制解码
+        try:
+            return bytes.fromhex(file_hash)
+        except ValueError:
+            # 回退到 UTF-8 编码
+            return file_hash.encode("utf-8")
     
     def ensure_directory_exists(self, path: Path) -> None:
         """确保目录存在"""
@@ -232,25 +311,39 @@ class PathManager:
         # 根据模式搜索文件
         if self.mode == "flat":
             # 平铺模式：在基础目录中搜索
-            pattern = f"{file_hash}-{collision_id}.*"
-            for file_path in self.base_output_path.glob(pattern):
-                if file_path.is_file():
-                    output_files.append(file_path)
-            
-            # 搜索图片文件
-            image_pattern = f"{file_hash}-*.jpg"
-            for file_path in self.base_output_path.glob(image_pattern):
-                if file_path.is_file():
-                    output_files.append(file_path)
+            relative_dir = self._build_hash_path(file_hash)
+            target_dir = self.base_output_path / relative_dir
+
+            if target_dir.exists():
+                for file_path in target_dir.glob(f"{collision_id}.*"):
+                    if file_path.is_file():
+                        output_files.append(file_path)
+
+                images_dir = target_dir / "images"
+                if images_dir.exists():
+                    for file_path in images_dir.glob("*.jpg"):
+                        if file_path.is_file():
+                            output_files.append(file_path)
+
+            txt_relative = self.generate_filename(file_hash, collision_id, "txt")
+            txt_path = self.base_output_path / txt_relative
+            if txt_path.exists() and txt_path.is_file():
+                output_files.append(txt_path)
         else:
-            # 结构化模式：递归搜索
-            pattern = f"{file_hash}-{collision_id}.*"
+            # 结构化模式：递归搜索包含哈希路径的文件
+            relative_path = self._build_hash_path(file_hash)
+            pattern = str(relative_path / f"{collision_id}.*")
             for file_path in self.base_output_path.rglob(pattern):
                 if file_path.is_file():
                     output_files.append(file_path)
-            
-            # 搜索图片文件
-            image_pattern = f"{file_hash}-*.jpg"
+
+            txt_relative = self.generate_filename(file_hash, collision_id, "txt")
+            txt_pattern = str(txt_relative)
+            for file_path in self.base_output_path.rglob(txt_pattern):
+                if file_path.is_file():
+                    output_files.append(file_path)
+
+            image_pattern = str(relative_path / "images" / "*.jpg")
             for file_path in self.base_output_path.rglob(image_pattern):
                 if file_path.is_file():
                     output_files.append(file_path)

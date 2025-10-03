@@ -53,8 +53,24 @@ class TestIntegration:
                 pdf_file, str(temp_path), "test_hash", 0, "md"
             )
             assert output_path.suffix == ".md"
-            assert "test_hash-0.md" in str(output_path)
-    
+            expected_relative = path_manager.generate_filename("test_hash", 0, "md")
+            assert output_path == Path(config.output_path) / expected_relative
+
+            txt_path = path_manager.get_output_path(
+                pdf_file, str(temp_path), "test_hash", 0, "txt"
+            )
+            txt_expected = path_manager.generate_filename("test_hash", 0, "txt")
+            assert txt_path == Path(config.output_path) / txt_expected
+
+            hash_dir = path_manager._build_hash_path("test_hash")
+            hash_name = hash_dir.name if hash_dir.parts else "hash"
+            expected_txt = (
+                Path(f"{hash_name}-0.txt")
+                if hash_dir.parent == Path(".")
+                else hash_dir.parent / f"{hash_name}-0.txt"
+            )
+            assert txt_expected == expected_txt
+
     def test_state_management(self):
         """测试状态管理"""
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -114,11 +130,16 @@ class TestIntegration:
             structured_path = path_manager_structured.get_output_path(
                 source_file, str(temp_path), "test_hash", 0, "md"
             )
-            
+
             # 验证结构化路径包含子目录
             assert "subdir" in str(structured_path)
-            assert "test_hash-0.md" in str(structured_path)
-            
+            expected_structured = (
+                Path(config_structured.output_path)
+                / "subdir"
+                / path_manager_structured.generate_filename("test_hash", 0, "md")
+            )
+            assert structured_path == expected_structured
+
             # 测试平铺模式
             config_flat = ClientConfig(
                 api_key="test_key",
@@ -132,11 +153,14 @@ class TestIntegration:
             flat_path = path_manager_flat.get_output_path(
                 source_file, str(temp_path), "test_hash", 0, "md"
             )
-            
+
             # 验证平铺路径不包含子目录
             assert "subdir" not in str(flat_path)
-            assert "test_hash-0.md" in str(flat_path)
-    
+            expected_flat = Path(config_flat.output_path) / path_manager_flat.generate_filename(
+                "test_hash", 0, "md"
+            )
+            assert flat_path == expected_flat
+
     def test_filename_generation(self):
         """测试文件名生成"""
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -148,19 +172,27 @@ class TestIntegration:
             )
             
             path_manager = PathManager(config)
-            
+
             # 测试文档文件名
             md_filename = path_manager.generate_filename("testhash", 0, "md")
-            assert md_filename == "testhash-0.md"
-            
+            assert isinstance(md_filename, Path)
+            assert md_filename.name == "0.md"
+
             txt_filename = path_manager.generate_filename("testhash", 1, "txt")
-            assert txt_filename == "testhash-1.txt"
-            
+            hash_dir = path_manager._build_hash_path("testhash")
+            hash_name = hash_dir.name if hash_dir.parts else "hash"
+            expected_txt = (
+                Path(f"{hash_name}-1.txt")
+                if hash_dir.parent == Path(".")
+                else hash_dir.parent / f"{hash_name}-1.txt"
+            )
+            assert txt_filename == expected_txt
+
             # 测试图片文件名
             jpg_filename = path_manager.generate_filename(
                 "testhash", 0, "jpg", "image123.jpg"
             )
-            assert jpg_filename == "testhash-image123.jpg"
+            assert jpg_filename.parts[-2:] == ("images", "image123.jpg")
 
 
 if __name__ == "__main__":

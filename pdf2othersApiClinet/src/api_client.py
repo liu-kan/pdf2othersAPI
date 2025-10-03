@@ -48,12 +48,19 @@ class PDF2othersClient:
         from requests.adapters import HTTPAdapter
         from requests.packages.urllib3.util.retry import Retry
         
-        retry_strategy = Retry(
-            total=self.config.max_retries,
-            status_forcelist=[429, 500, 502, 503, 504],
-            method_whitelist=["HEAD", "GET", "POST", "OPTIONS"],
-            backoff_factor=1
-        )
+        retry_kwargs = {
+            "total": self.config.max_retries,
+            "status_forcelist": [429, 500, 502, 503, 504],
+            "backoff_factor": 1
+        }
+
+        allowed_methods = {"HEAD", "GET", "POST", "OPTIONS"}
+
+        try:
+            retry_strategy = Retry(allowed_methods=allowed_methods, **retry_kwargs)
+        except TypeError:
+            # 兼容旧版本urllib3
+            retry_strategy = Retry(method_whitelist=list(allowed_methods), **retry_kwargs)
         
         adapter = HTTPAdapter(max_retries=retry_strategy)
         session.mount("http://", adapter)
@@ -285,13 +292,50 @@ class PDF2othersClient:
     
     def check_api_health(self) -> bool:
         """检查API服务器健康状态"""
-        health_url = f"{self.config.api_url.rstrip('/')}/api/health"
-        
-        try:
-            response = self.session.get(health_url, timeout=10)
-            return response.ok
-        except requests.exceptions.RequestException:
-            return False
+        base_url = self.config.api_url.rstrip('/')
+        candidate_paths = ["/health", "/api/health"]
+        last_error: Optional[Exception] = None
+        timeout_seconds = min(self.config.timeout, 10)
+
+        for path in candidate_paths:
+            health_url = f"{base_url}{path}"
+
+            try:
+                response = self.session.get(health_url, timeout=timeout_seconds)
+            except requests.exceptions.Timeout:
+                last_error = NetworkError(f"健康检查超时: {health_url} ({timeout_seconds}s)")
+                continue
+            except requests.exceptions.ConnectionError as exc:
+                last_error = NetworkError(f"无法连接到API服务器: {health_url} ({exc})")
+                continue
+            except requests.exceptions.RequestException as exc:
+                last_error = NetworkError(f"请求健康检查失败: {health_url} ({exc})")
+                continue
+
+            if response.ok:
+                return True
+
+            if response.status_code == 401:
+                raise APIError("API密钥无效或没有访问权限", response.status_code)
+            if response.status_code == 403:
+                raise APIError("没有访问健康检查端点的权限", response.status_code)
+
+            if response.status_code == 404:
+                last_error = APIError("健康检查端点不存在", response.status_code)
+                continue
+
+            body = response.text.strip() if response.text else ""
+            snippet = body[:200] + ("..." if len(body) > 200 else "")
+            raise APIError(
+                f"健康检查失败: HTTP {response.status_code}{' - ' + snippet if snippet else ''}",
+                response.status_code,
+                response.text
+            )
+
+        if last_error:
+            raise last_error
+
+        raise APIError("无法连接到API健康检查端点")
     
     def get_api_info(self) -> Optional[Dict[str, Any]]:
         """获取API信息"""
@@ -345,5 +389,7 @@ def validate_api_connection(config: ClientConfig) -> bool:
     try:
         with create_api_client(config) as client:
             return client.check_api_health()
-    except Exception:
-        return False
+    except (APIError, NetworkError):
+        raise
+    except Exception as exc:
+        raise NetworkError(f"无法验证API连接: {exc}")
