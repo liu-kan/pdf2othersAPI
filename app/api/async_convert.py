@@ -2,7 +2,7 @@
 异步任务API端点
 """
 import uuid
-from datetime import datetime
+from datetime import datetime, UTC
 from typing import Optional
 
 import structlog
@@ -18,7 +18,7 @@ from app.schemas import (
     SubmitResponse, StatusResponse, ProgressInfo, ConversionResults,
     TaskSubmitRequest
 )
-from app.api.utils import create_file_record, get_file_by_hash
+from app.api.utils import create_file_record, get_file_by_hash, ensure_original_pdf_cache
 from app.auth.permissions import Permission, require_permission
 
 
@@ -38,7 +38,7 @@ async def submit_conversion_task(
     提交PDF转换任务（异步模式）
     """
     task_id = str(uuid.uuid4())
-    start_time = datetime.utcnow()
+    start_time = datetime.now(UTC)
     
     logger.info("Submitting async conversion task", task_id=task_id, filename=file.filename)
     
@@ -82,8 +82,33 @@ async def submit_conversion_task(
         
         # 检查文件是否已存在
         existing_file = await get_file_by_hash(db, blake3_hash, sha256_hash, file_size_kb)
-        
-        if existing_file and existing_file.is_processed:
+
+        cache_valid = True
+        cache_path = None
+        cached_size_kb = None
+
+        if existing_file:
+            cache_valid, cache_path, cached_size_kb = await ensure_original_pdf_cache(
+                blake3_hash, existing_file.collision_id, existing_file.file_size_kb
+            )
+
+            if not cache_valid:
+                logger.warning(
+                    "Cached original PDF missing or inconsistent; reprocessing required",
+                    task_id=task_id,
+                    file_id=existing_file.id,
+                    cache_path=str(cache_path) if cache_path else None,
+                    expected_size_kb=existing_file.file_size_kb,
+                    cached_size_kb=cached_size_kb
+                )
+
+                if existing_file.is_processed:
+                    existing_file.is_processed = False
+                    await db.commit()
+                    await db.refresh(existing_file)
+                    cache_valid = False
+
+        if existing_file and existing_file.is_processed and cache_valid:
             # 文件已存在且已处理
             logger.info("File already processed", task_id=task_id, file_id=existing_file.id)
             return SubmitResponse(

@@ -1,7 +1,7 @@
 """
 任务队列数据模型
 """
-from datetime import datetime
+from datetime import datetime, UTC
 from typing import Optional
 
 from sqlalchemy import DateTime, Integer, String, Index, Boolean
@@ -60,4 +60,4 @@ class JobsQueue(Base):
     def mark_processed(self) -> None:
         """标记任务为已处理"""
         self.is_processed = True
-        self.processed_at = datetime.utcnow()
+        self.processed_at = datetime.now(UTC)

@@ -4,7 +4,7 @@
 """
 import asyncio
 import logging
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, UTC
 from queue import Queue, Empty
 from typing import Optional, Dict, Any, List
 from dataclasses import dataclass
@@ -33,7 +33,7 @@ class QueueTask:
     
     def __post_init__(self):
         if self.created_at is None:
-            self.created_at = datetime.utcnow()
+            self.created_at = datetime.now(UTC)
 
 
 class QueueMetadata:
@@ -190,7 +190,7 @@ class HybridQueueManager:
                 collision_id=task.collision_id,
                 job_type=task.job_type,
                 priority=task.priority,
-                created_at=task.created_at or datetime.utcnow()
+                created_at=task.created_at or datetime.now(UTC)
             )
             
             db.add(queue_item)
@@ -319,7 +319,7 @@ class HybridQueueManager:
         if not self._db_session_factory:
             return
         
-        cutoff_date = datetime.utcnow() - timedelta(days=days)
+        cutoff_date = datetime.now(UTC) - timedelta(days=days)
         
         async with self._db_session_factory() as db:
             stmt = delete(JobsQueue).where(

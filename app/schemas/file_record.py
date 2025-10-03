@@ -4,7 +4,7 @@
 from datetime import datetime
 from typing import Optional, List
 
-from pydantic import BaseModel, Field, validator
+from pydantic import BaseModel, Field, ConfigDict, field_validator
 
 
 class FileRecordBase(BaseModel):
@@ -15,7 +15,8 @@ class FileRecordBase(BaseModel):
     original_filename: Optional[str] = Field(None, max_length=255, description="原始文件名")
     collision_id: int = Field(default=0, ge=0, description="碰撞ID")
     
-    @validator('blake3_hash', 'sha256_hash')
+    @field_validator('blake3_hash', 'sha256_hash', mode='before')
+    @classmethod
     def validate_hash(cls, v):
         """验证哈希值格式"""
         if not v.isalnum():
@@ -41,8 +42,7 @@ class FileRecordResponse(FileRecordBase):
     created_at: datetime
     updated_at: datetime
     
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
     
     @property
     def file_id(self) -> str:
@@ -76,7 +76,8 @@ class FileSearchParams(BaseModel):
     page: int = Field(default=1, ge=1, description="页码")
     size: int = Field(default=20, ge=1, le=100, description="每页大小")
     
-    @validator('blake3_hash')
+    @field_validator('blake3_hash', mode='before')
+    @classmethod
     def validate_blake3_hash(cls, v):
         """验证BLAKE3哈希值"""
         if v and not v.isalnum():

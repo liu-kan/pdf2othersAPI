@@ -2,10 +2,13 @@
 转换请求相关的Pydantic模式
 """
 from enum import Enum
+from functools import partial
 from typing import Optional, Dict, Any, List
-from datetime import datetime
+from datetime import datetime, UTC
 
-from pydantic import BaseModel, Field, validator
+from pydantic import BaseModel, Field, ConfigDict, field_validator
+
+utc_now = partial(datetime.now, UTC)
 
 
 class OutputFormat(str, Enum):
@@ -19,8 +22,7 @@ class ConvertRequest(BaseModel):
     """转换请求模式"""
     output_format: OutputFormat = Field(default=OutputFormat.BOTH, description="输出格式")
     
-    class Config:
-        use_enum_values = True
+    model_config = ConfigDict(use_enum_values=True)
 
 
 class FileInfo(BaseModel):
@@ -45,9 +47,10 @@ class ConvertResponse(BaseModel):
     results: Dict[str, ConvertResult] = Field(default_factory=dict, description="转换结果")
     images: List[FileInfo] = Field(default_factory=list, description="图片文件列表")
     processing_time: Optional[float] = Field(None, description="处理时间（秒）")
-    created_at: datetime = Field(default_factory=datetime.utcnow, description="创建时间")
+    created_at: datetime = Field(default_factory=utc_now, description="创建时间")
     
-    @validator('status')
+    @field_validator('status')
+    @classmethod
     def validate_status(cls, v):
         """验证状态值"""
         valid_statuses = ["success", "error", "processing"]
@@ -62,7 +65,7 @@ class ConvertErrorResponse(BaseModel):
     error_code: str = Field(..., description="错误代码")
     error_message: str = Field(..., description="错误消息")
     details: Optional[Dict[str, Any]] = Field(None, description="错误详情")
-    created_at: datetime = Field(default_factory=datetime.utcnow, description="创建时间")
+    created_at: datetime = Field(default_factory=utc_now, description="创建时间")
 
 
 class TaskStatus(str, Enum):
@@ -84,18 +87,18 @@ class TaskStatusResponse(BaseModel):
     estimated_completion: Optional[datetime] = Field(None, description="预计完成时间")
     results: Optional[Dict[str, ConvertResult]] = Field(None, description="转换结果（如果完成）")
     
-    class Config:
-        use_enum_values = True
+    model_config = ConfigDict(use_enum_values=True)
 
 
 class HealthCheckResponse(BaseModel):
     """健康检查响应模式"""
     status: str = Field(default="healthy", description="服务状态")
-    timestamp: datetime = Field(default_factory=datetime.utcnow, description="检查时间")
+    timestamp: datetime = Field(default_factory=utc_now, description="检查时间")
     version: str = Field(..., description="API版本")
     dependencies: Dict[str, bool] = Field(default_factory=dict, description="依赖服务状态")
     
-    @validator('status')
+    @field_validator('status')
+    @classmethod
     def validate_status(cls, v):
         """验证状态值"""
         valid_statuses = ["healthy", "unhealthy", "degraded"]
@@ -131,5 +134,5 @@ class APIError(BaseModel):
     error_code: str = Field(..., description="错误代码")
     error_message: str = Field(..., description="错误消息")
     validation_errors: Optional[List[ValidationError]] = Field(None, description="验证错误列表")
-    timestamp: datetime = Field(default_factory=datetime.utcnow, description="错误时间")
+    timestamp: datetime = Field(default_factory=utc_now, description="错误时间")
     request_id: Optional[str] = Field(None, description="请求ID")

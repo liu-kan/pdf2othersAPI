@@ -22,7 +22,13 @@ class FileManager:
         self.storage_config = settings.storage
         self.cleanup_config = settings.cleanup
     
-    def get_storage_path(self, blake3_hash: str, collision_id: int, file_type: str = "pdf") -> Path:
+    def get_storage_path(
+        self,
+        blake3_hash: str,
+        collision_id: int,
+        file_type: str = "pdf",
+        ensure_dir: bool = True
+    ) -> Path:
         """
         获取文件存储路径
         根据设计文档使用 encode_fname_safe 计算路径层级
@@ -36,7 +42,8 @@ class FileManager:
         # 合成路径
         hash_path = os.path.join(*hash_path_list)
         storage_dir = self.storage_config.pdfs_path / hash_path
-        storage_dir.mkdir(parents=True, exist_ok=True)
+        if ensure_dir:
+            storage_dir.mkdir(parents=True, exist_ok=True)
         
         file_extension = {
             "pdf": ".pdf",
@@ -52,7 +59,12 @@ class FileManager:
         temp_dir.mkdir(parents=True, exist_ok=True)
         return temp_dir
     
-    def get_images_dir(self, blake3_hash: str, collision_id: int) -> Path:
+    def get_images_dir(
+        self,
+        blake3_hash: str,
+        collision_id: int,
+        ensure_dir: bool = True
+    ) -> Path:
         """获取图片存储目录"""
         # 将blake3_hash转换为bytes
         blake3_bytes = bytes.fromhex(blake3_hash)
@@ -63,7 +75,8 @@ class FileManager:
         # 合成路径
         hash_path = os.path.join(*hash_path_list)
         images_dir = self.storage_config.pdfs_path / hash_path / "images"
-        images_dir.mkdir(parents=True, exist_ok=True)
+        if ensure_dir:
+            images_dir.mkdir(parents=True, exist_ok=True)
         return images_dir
     
     async def save_uploaded_file(self, file_content: bytes, blake3_hash: str, collision_id: int) -> Path:
@@ -75,12 +88,19 @@ class FileManager:
         
         return storage_path
     
-    def get_legacy_storage_path(self, blake3_hash: str, collision_id: int, file_type: str = "pdf") -> Path:
+    def get_legacy_storage_path(
+        self,
+        blake3_hash: str,
+        collision_id: int,
+        file_type: str = "pdf",
+        ensure_dir: bool = True
+    ) -> Path:
         """
         获取旧版本的文件存储路径（向后兼容）
         """
         storage_dir = self.storage_config.pdfs_path / blake3_hash / str(collision_id)
-        storage_dir.mkdir(parents=True, exist_ok=True)
+        if ensure_dir:
+            storage_dir.mkdir(parents=True, exist_ok=True)
         
         file_extension = {
             "pdf": ".pdf",

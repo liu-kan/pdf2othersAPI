@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 from typing import Optional
 
-from pydantic import BaseModel, Field, validator
+from pydantic import BaseModel, Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -54,7 +54,8 @@ class StorageConfig(BaseModel):
     tmp_trs_dir: Path = Field(default="/tmp/pdf2others")
     logs_dir: Path = Field(default="logs")
     
-    @validator('pdfs_path', 'tmp_trs_dir', 'logs_dir')
+    @field_validator('pdfs_path', 'tmp_trs_dir', 'logs_dir', mode='before')
+    @classmethod
     def ensure_path_exists(cls, v):
         """确保路径存在"""
         path = Path(v)

@@ -6,8 +6,13 @@ import json
 import shutil
 from pathlib import Path
 from typing import Dict, Any, Optional
-from datetime import datetime
+from datetime import datetime, UTC
 from exceptions import FileSystemError, StateError
+
+
+def _utc_now_iso() -> str:
+    """返回UTC时间的ISO格式字符串并以Z结尾"""
+    return datetime.now(UTC).isoformat().replace("+00:00", "Z")
 
 
 class StateStorage:
@@ -25,7 +30,7 @@ class StateStorage:
                 self._backup_state()
             
             # 添加保存时间戳
-            data["last_saved"] = datetime.utcnow().isoformat() + "Z"
+            data["last_saved"] = _utc_now_iso()
             
             # 保存新状态
             with open(self.state_file, 'w', encoding='utf-8') as f:
@@ -67,7 +72,7 @@ class StateStorage:
         self.backup_dir.mkdir(exist_ok=True)
         
         # 生成备份文件名
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        timestamp = datetime.now(UTC).strftime("%Y%m%d_%H%M%S")
         backup_file = self.backup_dir / f"state_{timestamp}.json"
         
         # 复制文件
@@ -89,7 +94,7 @@ class StateStorage:
         if not self.backup_dir.exists():
             return
         
-        cutoff_time = datetime.now().timestamp() - (keep_days * 24 * 3600)
+        cutoff_time = datetime.now(UTC).timestamp() - (keep_days * 24 * 3600)
         
         for backup_file in self.backup_dir.glob("state_*.json"):
             if backup_file.stat().st_mtime < cutoff_time:
@@ -129,7 +134,7 @@ class TaskState:
         
         self._state_data = {
             "session_id": str(uuid.uuid4()),
-            "start_time": datetime.utcnow().isoformat() + "Z",
+            "start_time": _utc_now_iso(),
             "config": config,
             "tasks": {},
             "statistics": {
@@ -188,7 +193,7 @@ class TaskState:
         
         # 特殊处理
         if status == self.STATUS_COMPLETED:
-            task["converted_at"] = datetime.utcnow().isoformat() + "Z"
+            task["converted_at"] = _utc_now_iso()
         elif status == self.STATUS_FAILED:
             task["retry_count"] = task.get("retry_count", 0) + 1
     

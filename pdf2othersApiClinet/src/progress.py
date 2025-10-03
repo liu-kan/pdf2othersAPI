@@ -3,7 +3,7 @@
 """
 
 import time
-from datetime import datetime
+from datetime import datetime, UTC
 from pathlib import Path
 from typing import Dict, List, Any, Optional
 from dataclasses import dataclass, asdict
@@ -12,6 +12,16 @@ from config import ClientConfig
 from storage import StateStorage, TaskState
 from logger import ProgressLogger
 from exceptions import StateError
+
+
+def _utc_now() -> datetime:
+    """返回带UTC时区的当前时间"""
+    return datetime.now(UTC)
+
+
+def _isoformat_z(dt: datetime) -> str:
+    """将UTC时间格式化为以Z结尾的ISO字符串"""
+    return dt.isoformat().replace("+00:00", "Z")
 
 
 @dataclass
@@ -39,7 +49,7 @@ class ProgressManager:
         self.progress_logger = progress_logger
         self.storage = StateStorage(config.state_file)
         self.task_state = TaskState(self.storage)
-        self.session_start_time = datetime.utcnow()
+        self.session_start_time = _utc_now()
         
         # 初始化或加载状态
         self._initialize_state()
@@ -103,7 +113,7 @@ class ProgressManager:
         self.task_state.update_task_status(
             pdf_path, 
             TaskState.STATUS_PROCESSING,
-            processing_started_at=datetime.utcnow().isoformat() + "Z"
+            processing_started_at=_isoformat_z(_utc_now())
         )
     
     def mark_task_completed(self, pdf_path: str, file_hash: str, collision_id: int, 
@@ -145,7 +155,7 @@ class ProgressManager:
             pdf_path,
             TaskState.STATUS_FAILED,
             error=error,
-            failed_at=datetime.utcnow().isoformat() + "Z"
+            failed_at=_isoformat_z(_utc_now())
         )
         
         # 保存状态
@@ -167,13 +177,13 @@ class ProgressManager:
         stats = self.task_state.get_statistics()
         
         # 添加时间信息
-        current_time = datetime.utcnow()
+        current_time = _utc_now()
         elapsed_time = (current_time - self.session_start_time).total_seconds()
-        
+
         stats.update({
             "elapsed_time": elapsed_time,
-            "start_time": self.session_start_time.isoformat() + "Z",
-            "current_time": current_time.isoformat() + "Z"
+            "start_time": _isoformat_z(self.session_start_time),
+            "current_time": _isoformat_z(current_time)
         })
         
         # 计算速度信息

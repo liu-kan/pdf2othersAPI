@@ -5,7 +5,7 @@ from datetime import datetime
 from enum import Enum
 from typing import Optional, Dict, Any, List
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 
 
 class TaskStatus(str, Enum):
@@ -69,5 +69,4 @@ class TaskSubmitRequest(BaseModel):
     """任务提交请求（仅用于验证）"""
     output_format: str = Field(default="both", description="输出格式: md, txt, both")
     
-    class Config:
-        extra = "forbid"  # 禁止额外字段
+    model_config = ConfigDict(extra="forbid")  # 禁止额外字段

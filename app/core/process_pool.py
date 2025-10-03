@@ -8,7 +8,7 @@ import signal
 import sys
 import time
 import traceback
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, UTC
 from pathlib import Path
 from typing import Optional, Dict, Any
 
@@ -79,7 +79,7 @@ class ProcessingWorker:
         """启动工作进程"""
         self.logger.info("Starting processing worker")
         self.running = True
-        self.start_time = datetime.utcnow()
+        self.start_time = datetime.now(UTC)
         
         try:
             await self.initialize()
@@ -104,7 +104,7 @@ class ProcessingWorker:
             "Worker cleanup completed",
             processed_count=self.processed_count,
             error_count=self.error_count,
-            uptime_seconds=(datetime.utcnow() - self.start_time).total_seconds() if self.start_time else 0
+            uptime_seconds=(datetime.now(UTC) - self.start_time).total_seconds() if self.start_time else 0
         )
     
     async def _process_loop(self):
@@ -131,7 +131,7 @@ class ProcessingWorker:
     
     async def _process_task(self, task: QueueTask):
         """处理单个任务"""
-        task_start_time = datetime.utcnow()
+        task_start_time = datetime.now(UTC)
         self.logger.info(
             "Processing task",
             file_hash=task.file_hash[:8] + "...",
@@ -167,7 +167,7 @@ class ProcessingWorker:
                 await db.commit()
                 
                 self.processed_count += 1
-                processing_time = (datetime.utcnow() - task_start_time).total_seconds()
+                processing_time = (datetime.now(UTC) - task_start_time).total_seconds()
                 
                 self.logger.info(
                     "Task completed successfully",
@@ -213,7 +213,7 @@ class ProcessingWorker:
         stmt = select(ProcessingJob).where(
             ProcessingJob.file_record_id == file_record.id,
             ProcessingJob.job_type == task.job_type
-        )
+        ).order_by(ProcessingJob.created_at.desc()).limit(1)
         result = await db.execute(stmt)
         processing_job = result.scalar_one_or_none()
         
@@ -234,21 +234,35 @@ class ProcessingWorker:
         self, db: AsyncSession, task: QueueTask, processing_job: ProcessingJob
     ):
         """执行实际的文件转换"""
-        
+
         # 获取PDF文件路径
         pdf_path = file_manager.get_storage_path(
             task.file_hash, task.collision_id, "pdf"
         )
-        
+
         if not pdf_path.exists():
             raise FileNotFoundError(f"PDF file not found: {pdf_path}")
-        
+
         # 创建临时工作目录
         temp_dir = file_manager.get_temp_dir(task.file_hash, task.collision_id)
-        
+
         try:
             if task.job_type == JobType.FULL_CONVERSION.value:
-                await self._full_conversion(task, pdf_path, temp_dir, processing_job, db)
+                stmt = select(FileRecord).where(
+                    FileRecord.blake3_hash == task.file_hash,
+                    FileRecord.collision_id == task.collision_id
+                )
+                result = await db.execute(stmt)
+                file_record = result.scalar_one_or_none()
+
+                if not file_record:
+                    raise RuntimeError(
+                        f"FileRecord not found for hash {task.file_hash} collision {task.collision_id}"
+                    )
+
+                await self._full_conversion(
+                    task, pdf_path, temp_dir, processing_job, db, file_record
+                )
             elif task.job_type == JobType.PDF_TO_MD.value:
                 await self._pdf_to_markdown(task, pdf_path, temp_dir, processing_job, db)
             elif task.job_type == JobType.MD_TO_TXT.value:
@@ -266,8 +280,13 @@ class ProcessingWorker:
                 self.logger.warning("Failed to cleanup temp directory", error=str(e))
     
     async def _full_conversion(
-        self, task: QueueTask, pdf_path: Path, temp_dir: Path, 
-        processing_job: ProcessingJob, db: AsyncSession
+        self,
+        task: QueueTask,
+        pdf_path: Path,
+        temp_dir: Path,
+        processing_job: ProcessingJob,
+        db: AsyncSession,
+        file_record: FileRecord
     ):
         """完整转换：PDF -> MD -> TXT"""
         
@@ -302,6 +321,7 @@ class ProcessingWorker:
         await pandoc_client.convert_markdown_to_txt(md_storage_path, txt_storage_path)
         
         processing_job.update_progress("转换完成", 2, 2)
+        file_record.is_processed = True
         await db.commit()
     
     async def _pdf_to_markdown(

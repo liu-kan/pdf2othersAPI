@@ -1,7 +1,7 @@
 """
 API密钥数据模型
 """
-from datetime import datetime
+from datetime import datetime, UTC
 from typing import Optional, List
 
 from sqlalchemy import Boolean, DateTime, Integer, String, Text, Float, Index, BigInteger, ForeignKey
@@ -74,12 +74,11 @@ class ApiKey(Base):
         if self.expires_at is None:
             return False
         
-        from datetime import timezone
         # 确保两个时间都有时区信息
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         if self.expires_at.tzinfo is None:
             # 如果数据库中的时间没有时区，假设为UTC
-            expires_at = self.expires_at.replace(tzinfo=timezone.utc)
+            expires_at = self.expires_at.replace(tzinfo=UTC)
         else:
             expires_at = self.expires_at
             
@@ -108,7 +107,7 @@ class ApiKey(Base):
     def increment_usage(self) -> None:
         """增加使用次数"""
         self.usage_count += 1
-        self.last_used_at = datetime.utcnow()
+        self.last_used_at = datetime.now(UTC)
 
 
 class ApiKeyUsageLog(Base):

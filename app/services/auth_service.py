@@ -4,7 +4,7 @@
 import uuid
 import hashlib
 import secrets
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, UTC
 from typing import Optional, Tuple, Dict, Any, List
 
 import bcrypt
@@ -52,7 +52,7 @@ class AuthService:
         # 计算过期时间
         expires_at = None
         if request.expires_days:
-            expires_at = datetime.utcnow() + timedelta(days=request.expires_days)
+            expires_at = datetime.now(UTC) + timedelta(days=request.expires_days)
         
         # 标准化权限
         permissions = normalize_permissions(request.permissions or [])
@@ -93,7 +93,7 @@ class AuthService:
         # 计算过期时间
         expires_at = None
         if request.expires_days:
-            expires_at = datetime.utcnow() + timedelta(days=request.expires_days)
+            expires_at = datetime.now(UTC) + timedelta(days=request.expires_days)
         
         # 标准化权限
         permissions = normalize_permissions(request.permissions or [])
@@ -228,7 +228,7 @@ class AuthService:
             db_key.is_active = request.is_active
         
         if request.expires_days is not None:
-            db_key.expires_at = datetime.utcnow() + timedelta(days=request.expires_days)
+            db_key.expires_at = datetime.now(UTC) + timedelta(days=request.expires_days)
         
         if request.permissions is not None:
             permissions = normalize_permissions(request.permissions)
@@ -360,7 +360,7 @@ class AuthService:
         avg_response_time_ms = avg_time_result.scalar() or 0.0
         
         # 最近24小时请求数
-        day_ago = datetime.utcnow() - timedelta(days=1)
+        day_ago = datetime.now(UTC) - timedelta(days=1)
         day_stmt = select(func.count(ApiKeyUsageLog.id)).where(
             and_(
                 ApiKeyUsageLog.api_key_id == key_id,
@@ -371,7 +371,7 @@ class AuthService:
         requests_last_24h = day_result.scalar() or 0
         
         # 最近1小时请求数
-        hour_ago = datetime.utcnow() - timedelta(hours=1)
+        hour_ago = datetime.now(UTC) - timedelta(hours=1)
         hour_stmt = select(func.count(ApiKeyUsageLog.id)).where(
             and_(
                 ApiKeyUsageLog.api_key_id == key_id,

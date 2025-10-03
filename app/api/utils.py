@@ -1,13 +1,19 @@
 """
 API工具函数
 """
-from typing import Optional
+from pathlib import Path
+from typing import Optional, Tuple
 
+import structlog
 from sqlalchemy import and_, desc, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.exc import IntegrityError
 
+from app.core import file_manager
 from app.models import FileRecord
+
+
+logger = structlog.get_logger(__name__)
 
 
 async def get_file_by_hash(
@@ -133,3 +139,46 @@ async def get_files_paginated(
         "page": page,
         "size": size
     }
+
+
+async def ensure_original_pdf_cache(
+    blake3_hash: str,
+    collision_id: int,
+    expected_size_kb: int
+) -> Tuple[bool, Optional[Path], Optional[int]]:
+    """确认原始PDF缓存是否存在且大小匹配，如必要时从旧路径迁移"""
+
+    primary_path = file_manager.get_storage_path(
+        blake3_hash, collision_id, "pdf", ensure_dir=False
+    )
+
+    if primary_path.exists():
+        actual_size_kb = primary_path.stat().st_size // 1024
+        if actual_size_kb == expected_size_kb:
+            return True, primary_path, actual_size_kb
+        return False, primary_path, actual_size_kb
+
+    legacy_path = file_manager.get_legacy_storage_path(
+        blake3_hash, collision_id, "pdf", ensure_dir=False
+    )
+
+    if legacy_path.exists():
+        actual_size_kb = legacy_path.stat().st_size // 1024
+        if actual_size_kb == expected_size_kb:
+            try:
+                await file_manager.move_file(legacy_path, primary_path)
+                return True, primary_path, actual_size_kb
+            except Exception as exc:
+                logger.warning(
+                    "Failed to migrate legacy PDF cache",
+                    blake3_hash=blake3_hash,
+                    collision_id=collision_id,
+                    legacy_path=str(legacy_path),
+                    new_path=str(primary_path),
+                    error=str(exc)
+                )
+                return True, legacy_path, actual_size_kb
+
+        return False, legacy_path, actual_size_kb
+
+    return False, primary_path, None

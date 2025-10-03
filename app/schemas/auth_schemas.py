@@ -3,7 +3,7 @@
 """
 from datetime import datetime
 from typing import Optional, List
-from pydantic import BaseModel, Field, validator
+from pydantic import BaseModel, Field, ConfigDict, field_validator
 
 
 class CreateApiKeyRequest(BaseModel):
@@ -14,14 +14,16 @@ class CreateApiKeyRequest(BaseModel):
     permissions: Optional[List[str]] = Field(default_factory=list, description="权限列表")
     rate_limit_per_hour: Optional[int] = Field(None, gt=0, le=10000, description="每小时速率限制")
     
-    @validator('name')
+    @field_validator('name', mode='before')
+    @classmethod
     def validate_name(cls, v):
         """验证名称格式"""
         if not v.strip():
             raise ValueError('API密钥名称不能为空')
         return v.strip()
     
-    @validator('permissions')
+    @field_validator('permissions', mode='before')
+    @classmethod
     def validate_permissions(cls, v):
         """验证权限格式"""
         if v is None:
@@ -47,14 +49,16 @@ class UpdateApiKeyRequest(BaseModel):
     permissions: Optional[List[str]] = Field(None, description="权限列表")
     rate_limit_per_hour: Optional[int] = Field(None, gt=0, le=10000, description="每小时速率限制")
     
-    @validator('name')
+    @field_validator('name', mode='before')
+    @classmethod
     def validate_name(cls, v):
         """验证名称格式"""
         if v is not None and not v.strip():
             raise ValueError('API密钥名称不能为空')
         return v.strip() if v else None
     
-    @validator('permissions')
+    @field_validator('permissions', mode='before')
+    @classmethod
     def validate_permissions(cls, v):
         """验证权限格式"""
         if v is None:
@@ -87,8 +91,7 @@ class ApiKeyResponse(BaseModel):
     is_expired: bool = Field(..., description="是否过期")
     is_valid: bool = Field(..., description="是否有效")
     
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class CreateApiKeyResponse(BaseModel):
@@ -125,8 +128,7 @@ class ApiKeyUsageLogResponse(BaseModel):
     response_status: int = Field(..., description="响应状态码")
     response_time_ms: float = Field(..., description="响应时间（毫秒）")
     
-    class Config:
-        from_attributes = True
+    model_config = ConfigDict(from_attributes=True)
 
 
 class ApiKeyUsageLogsResponse(BaseModel):

@@ -1,7 +1,7 @@
 """
 健康检查和系统信息API端点
 """
-from datetime import datetime
+from datetime import datetime, UTC
 
 import structlog
 from fastapi import APIRouter
@@ -43,7 +43,7 @@ async def health_check():
     
     return HealthCheckResponse(
         status=status,
-        timestamp=datetime.utcnow(),
+        timestamp=datetime.now(UTC),
         version=__version__,
         dependencies=dependencies
     )
