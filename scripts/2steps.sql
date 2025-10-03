@@ -33,7 +33,13 @@ BEGIN
 END $$;
 
 -- =============================================
--- 3. 修复 ProcessingJob 表的字段类型和约束
+-- 3. 清理受影响的视图
+-- =============================================
+
+DROP VIEW IF EXISTS file_processing_status;
+
+-- =============================================
+-- 4. 修复 ProcessingJob 表的字段类型和约束
 -- =============================================
 
 -- 确保 job_type 字段为字符串类型而不是枚举
@@ -63,6 +69,14 @@ BEGIN
         AND column_name = 'status' 
         AND data_type = 'USER-DEFINED'
     ) THEN
+        -- 确保不存在依赖该字段的视图以免阻塞类型变更
+        IF EXISTS (
+            SELECT 1 FROM pg_views 
+            WHERE viewname = 'file_processing_status'
+              AND schemaname = ANY (current_schemas(false))
+        ) THEN
+            EXECUTE 'DROP VIEW IF EXISTS file_processing_status';
+        END IF;
         -- 先删除可能存在的默认值约束
         ALTER TABLE processing_jobs ALTER COLUMN status DROP DEFAULT;
         -- 修改列类型为字符串
@@ -95,7 +109,7 @@ BEGIN
 END $$;
 
 -- =============================================
--- 4. 创建索引 (jobs_queue 表)
+-- 5. 创建索引 (jobs_queue 表)
 -- =============================================
 
 -- jobs_queue 表的索引
@@ -110,14 +124,14 @@ CREATE INDEX IF NOT EXISTS idx_queue_job_type ON jobs_queue(job_type);
 CREATE INDEX IF NOT EXISTS idx_processing_jobs_task_id ON processing_jobs(task_id);
 
 -- =============================================
--- 5. 创建触发器 (jobs_queue 表)
+-- 6. 创建触发器 (jobs_queue 表)
 -- =============================================
 
 -- jobs_queue 表的更新时间戳触发器 (如果需要)
 -- 注意: jobs_queue 表没有 updated_at 字段，所以这里不创建触发器
 
 -- =============================================
--- 6. 数据完整性检查和修复
+-- 7. 数据完整性检查和修复
 -- =============================================
 
 -- 检查并修复可能的数据不一致问题
@@ -137,7 +151,7 @@ BEGIN
 END $$;
 
 -- =============================================
--- 7. 权限设置 (可选)
+-- 8. 权限设置 (可选)
 -- =============================================
 
 -- 为现有用户授予新表的权限
@@ -145,8 +159,28 @@ END $$;
 -- GRANT USAGE, SELECT ON SEQUENCE jobs_queue_id_seq TO your_app_user;
 
 -- =============================================
--- 8. 创建有用的视图
+-- 9. 创建有用的视图
 -- =============================================
+
+-- 文件处理状态视图（重新创建以适配新的状态字段类型）
+CREATE OR REPLACE VIEW file_processing_status AS
+SELECT 
+    fr.id,
+    fr.blake3_hash,
+    fr.original_filename,
+    fr.file_size_kb,
+    fr.collision_id,
+    fr.is_processed,
+    fr.created_at,
+    COUNT(pj.id) as total_jobs,
+    COUNT(CASE WHEN pj.status = 'completed' THEN 1 END) as completed_jobs,
+    COUNT(CASE WHEN pj.status = 'failed' THEN 1 END) as failed_jobs,
+    COUNT(CASE WHEN pj.status = 'pending' THEN 1 END) as pending_jobs,
+    COUNT(CASE WHEN pj.status = 'in_progress' THEN 1 END) as in_progress_jobs
+FROM file_records fr
+LEFT JOIN processing_jobs pj ON fr.id = pj.file_record_id
+GROUP BY fr.id, fr.blake3_hash, fr.original_filename, fr.file_size_kb, 
+         fr.collision_id, fr.is_processed, fr.created_at;
 
 -- 任务队列状态视图
 CREATE OR REPLACE VIEW queue_status AS
@@ -202,7 +236,7 @@ SELECT
 FROM api_keys;
 
 -- =============================================
--- 9. 健康检查函数
+-- 10. 健康检查函数
 -- =============================================
 
 -- 创建数据库健康检查函数

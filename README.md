@@ -27,6 +27,16 @@
 git clone <repository-url>
 cd pdf2othersAPI
 ```
+pip install --upgrade pip
+pip install uv
+uv pip install -U "mineru[core]"
+conda install -c conda-forge pandoc
+
+Install a software renderer that provides libGL.so.1; on Debian/Ubuntu use sudo apt-get update && sudo apt-get install -y libgl1-mesa-glx libglib2.0-0, on CentOS/RHEL use sudo yum install -y mesa-libGL mesa-libGLU.
+If you only run OpenCV in scripts (no GUI), switch to the headless wheel: pip install --upgrade opencv-python-headless (and uninstall opencv-python if present) so no GL dependency is required.
+For containers or CI, bake the same packages into the image or extend your Dockerfile with the install commands above.
+After changing the environment, reboot the service or reload the virtualenv, then re-run the conversion to confirm cv2 imports cleanly.
+Once the environment imports cv2 without raising ImportError: libGL.so.1, the MinerU conversion should proceed normally; if it still fails, check the virtualenv path and ensure the service is using the updated interpreter.
 
 ### 2. 运行安装脚本
 
