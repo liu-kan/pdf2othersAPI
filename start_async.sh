@@ -41,6 +41,11 @@ if [ ! -f ".env" ]; then
     exit 1
 fi
 
+# 加载环境变量配置
+set -a
+source .env
+set +a
+
 # 安装依赖
 echo "1. 检查并安装依赖..."
 pip install -r requirements.txt --quiet

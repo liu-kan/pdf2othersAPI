@@ -29,6 +29,34 @@ from app.core import file_manager, mineru_client, pandoc_client
 logger = structlog.get_logger(__name__)
 
 
+def worker_main(worker_id: int):
+    """Entry point executed inside each worker process."""
+
+    def _signal_handler(signum, frame):
+        logger.info(
+            "Received shutdown signal",
+            worker_id=worker_id,
+            signal=signum
+        )
+        sys.exit(0)
+
+    signal.signal(signal.SIGTERM, _signal_handler)
+    signal.signal(signal.SIGINT, _signal_handler)
+
+    try:
+        worker = ProcessingWorker(worker_id)
+        asyncio.run(worker.start())
+    except KeyboardInterrupt:
+        logger.info("Worker interrupted", worker_id=worker_id)
+    except Exception as e:
+        logger.error(
+            "Worker failed",
+            worker_id=worker_id,
+            error=str(e),
+            exc_info=True
+        )
+
+
 class ProcessingWorker:
     """处理工作进程"""
     
@@ -420,7 +448,7 @@ class ProcessPool:
         
         for i in range(self.pool_size):
             process = multiprocessing.Process(
-                target=self._worker_main,
+                target=worker_main,
                 args=(i,),
                 name=f"ProcessingWorker-{i}"
             )
@@ -449,26 +477,6 @@ class ProcessPool:
         
         self.processes.clear()
         logger.info("Process pool stopped")
-    
-    def _worker_main(self, worker_id: int):
-        """工作进程主函数"""
-        # 设置信号处理器
-        signal.signal(signal.SIGTERM, self._signal_handler)
-        signal.signal(signal.SIGINT, self._signal_handler)
-        
-        try:
-            worker = ProcessingWorker(worker_id)
-            asyncio.run(worker.start())
-        except KeyboardInterrupt:
-            logger.info(f"Worker {worker_id} interrupted")
-        except Exception as e:
-            logger.error(f"Worker {worker_id} failed", error=str(e), exc_info=True)
-    
-    def _signal_handler(self, signum, frame):
-        """信号处理器"""
-        logger.info(f"Received signal {signum}, shutting down worker")
-        # 这里可以设置一个标志让工作进程优雅退出
-        sys.exit(0)
     
     def get_status(self) -> Dict[str, Any]:
         """获取进程池状态"""
