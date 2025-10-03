@@ -87,7 +87,36 @@ class TestPDFScanner:
             assert len(result) == 2
             assert pdf_file1 in result
             assert pdf_file2 in result
-    
+
+    def test_scan_directories_order_and_limit(self):
+        """测试扫描顺序和最大文件数限制"""
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp_path = Path(temp_dir)
+
+            pdf_names = ["1980_report.pdf", "2024_report.pdf", "1999_report.pdf"]
+            for name in pdf_names:
+                file_path = temp_path / name
+                with open(file_path, 'wb') as f:
+                    f.write(b'%PDF-1.4\ncontent')
+
+            ordered_files = self.scanner.scan_directories(
+                [str(temp_path)], False, order="old2new"
+            )
+            ordered_names = [path.name for path in ordered_files]
+            assert ordered_names == sorted(pdf_names)
+
+            reversed_files = self.scanner.scan_directories(
+                [str(temp_path)], False, order="new2old"
+            )
+            reversed_names = [path.name for path in reversed_files]
+            assert reversed_names == sorted(pdf_names, reverse=True)
+
+            limited_files = self.scanner.scan_directories(
+                [str(temp_path)], False, order="old2new", max_files=2
+            )
+            assert len(limited_files) == 2
+            assert [path.name for path in limited_files] == sorted(pdf_names)[:2]
+
     def test_validate_directories_valid(self):
         """测试验证有效目录"""
         with tempfile.TemporaryDirectory() as temp_dir:

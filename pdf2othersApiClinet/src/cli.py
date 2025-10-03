@@ -4,7 +4,7 @@
 
 import click
 from pathlib import Path
-from typing import List
+from typing import List, Optional
 from config import ClientConfig, load_config_from_env
 from exceptions import ConfigurationError
 
@@ -42,11 +42,16 @@ from exceptions import ConfigurationError
               help='请求超时时间（秒，默认: 300）')
 @click.option('--max-retries', default=3, type=int,
               help='最大重试次数（默认: 3）')
+@click.option('--order', type=click.Choice(['old2new', 'new2old']), default='old2new',
+              show_default=True, help='PDF文件处理顺序（old2new: 从旧到新，new2old: 从新到旧）')
+@click.option('--max-files', type=int, default=None,
+              help='最多处理的PDF文件数量（默认: 处理全部）')
 @click.version_option(version='1.0.0', prog_name='pdf2others-client')
 def cli(api_key: str, api_url: str, directories: tuple, recursive: bool,
         output: str, types: str, flat_mode: bool, structured_mode: bool,
         concurrency: int, resume: bool, force: bool, dry_run: bool,
-        quiet: bool, verbose: bool, timeout: int, max_retries: int):
+        quiet: bool, verbose: bool, timeout: int, max_retries: int,
+        order: str, max_files: Optional[int]):
     """
     PDF2others API 客户端
     
@@ -87,7 +92,9 @@ def cli(api_key: str, api_url: str, directories: tuple, recursive: bool,
         quiet=quiet,
         verbose=verbose,
         timeout=timeout,
-        max_retries=max_retries
+        max_retries=max_retries,
+        order=order,
+        max_files=max_files
     )
     
     try:
@@ -202,13 +209,22 @@ def clean_state(state_file: str):
 @main_group.command()
 @click.argument('directories', nargs=-1, required=True)
 @click.option('-r', '--recursive', is_flag=True, help='递归扫描')
-def scan(directories: tuple, recursive: bool):
+@click.option('--order', type=click.Choice(['old2new', 'new2old']), default='old2new',
+              show_default=True, help='PDF文件排序方式')
+@click.option('--max-files', type=int, default=None,
+              help='最多显示的PDF文件数量（默认显示全部）')
+def scan(directories: tuple, recursive: bool, order: str, max_files: Optional[int]):
     """扫描目录中的PDF文件（不执行转换）"""
     from scanner import scan_pdf_files
     from scanner import format_file_size
     
     try:
-        pdf_files = scan_pdf_files(list(directories), recursive)
+        if max_files is not None and max_files <= 0:
+            raise click.BadParameter('max-files 必须为正整数', param_name='max_files')
+
+        pdf_files = scan_pdf_files(
+            list(directories), recursive, order=order, max_files=max_files
+        )
         
         if not pdf_files:
             click.echo("📭 没有找到PDF文件")
@@ -287,6 +303,8 @@ def display_config_summary(config: ClientConfig) -> None:
     click.echo(f"  输出模式: {'平铺' if config.flat_mode else '结构化'}")
     click.echo(f"  文件类型: {', '.join(config.types)}")
     click.echo(f"  并发数: {config.concurrency}")
+    click.echo(f"  排序方式: {'从旧到新' if config.order == 'old2new' else '从新到旧'}")
+    click.echo(f"  最大处理文件数: {config.max_files if config.max_files is not None else '全部'}")
     click.echo(f"  断点续传: {'启用' if config.resume else '禁用'}")
     click.echo(f"  强制重新处理: {'是' if config.force else '否'}")
     click.echo(f"  试运行模式: {'是' if config.dry_run else '否'}")

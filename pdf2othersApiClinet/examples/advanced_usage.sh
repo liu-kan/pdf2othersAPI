@@ -132,6 +132,22 @@ echo "继续之前中断的处理任务..."
 
 echo "✅ 断点续传完成！"
 
+# 示例8: 按文件顺序限制处理数量
+echo ""
+echo "🔄 示例8: 仅处理最新的PDF"
+echo "按文件名从新到旧处理前50个PDF文件..."
+
+../pdf2others-client \
+    --api-key "$API_KEY" \
+    --api-url "$API_URL" \
+    -d "$SOURCE_DIR1" \
+    -o "${OUTPUT_DIR}_latest" \
+    --order new2old \
+    --max-files 50 \
+    --structured
+
+echo "✅ 最新PDF处理完成！"
+
 # 实用工具示例
 
 echo ""
@@ -160,5 +176,6 @@ echo "   4. 使用 --verbose 获取详细的处理信息"
 echo "   5. 使用 --force 重新处理已完成的文件"
 echo "   6. 使用多个 -d 参数处理多个目录"
 echo "   7. 使用 --flat 或 --structured 选择输出模式"
+echo "   8. 使用 --order 与 --max-files 控制处理顺序和数量"
 echo ""
 echo "📚 更多信息请查看 README.md"

@@ -4,7 +4,7 @@ PDF文件扫描和发现模块
 
 import mimetypes
 from pathlib import Path
-from typing import List, Generator, Tuple
+from typing import List, Generator, Tuple, Optional
 from exceptions import FileSystemError, ValidationError
 from logger import FileLogger
 
@@ -23,7 +23,13 @@ class PDFScanner:
         # 初始化mimetypes
         mimetypes.init()
     
-    def scan_directories(self, directories: List[str], recursive: bool = False) -> List[Path]:
+    def scan_directories(
+        self,
+        directories: List[str],
+        recursive: bool = False,
+        order: str = "old2new",
+        max_files: Optional[int] = None
+    ) -> List[Path]:
         """
         扫描指定目录，发现所有PDF文件
         
@@ -37,6 +43,12 @@ class PDFScanner:
         if self.file_logger:
             self.file_logger.scan_start(directories, recursive)
         
+        if order not in {"old2new", "new2old"}:
+            raise ValidationError("order 参数必须是 'old2new' 或 'new2old'")
+
+        if max_files is not None and max_files <= 0:
+            raise ValidationError("max_files 必须为正整数")
+
         all_pdf_files = []
         
         for directory in directories:
@@ -49,6 +61,12 @@ class PDFScanner:
         # 去重并排序
         unique_files = list(set(all_pdf_files))
         unique_files.sort()
+
+        if order == "new2old":
+            unique_files.reverse()
+
+        if max_files is not None:
+            unique_files = unique_files[:max_files]
         
         if self.file_logger:
             self.file_logger.scan_complete(len(unique_files), directories)
@@ -284,8 +302,9 @@ class PDFScanner:
         return tree
 
 
-def scan_pdf_files(directories: List[str], recursive: bool = False, 
-                  file_logger: FileLogger = None) -> List[Path]:
+def scan_pdf_files(directories: List[str], recursive: bool = False,
+                  file_logger: FileLogger = None, order: str = "old2new",
+                  max_files: Optional[int] = None) -> List[Path]:
     """
     便捷函数：扫描PDF文件
     
@@ -299,7 +318,7 @@ def scan_pdf_files(directories: List[str], recursive: bool = False,
     """
     scanner = PDFScanner(file_logger)
     scanner.validate_directories(directories)
-    return scanner.scan_directories(directories, recursive)
+    return scanner.scan_directories(directories, recursive, order, max_files)
 
 
 def format_file_size(size_bytes: int) -> str:

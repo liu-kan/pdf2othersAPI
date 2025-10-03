@@ -132,7 +132,9 @@ class PDF2othersClientApplication:
         pdf_files = scan_pdf_files(
             self.config.directories,
             self.config.recursive,
-            self.file_logger
+            self.file_logger,
+            order=self.config.order,
+            max_files=self.config.max_files
         )
         
         if not self.config.quiet and pdf_files:

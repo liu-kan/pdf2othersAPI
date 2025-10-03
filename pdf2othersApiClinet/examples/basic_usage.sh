@@ -51,10 +51,13 @@ echo "🔄 示例3: 测试API连接"
 # 示例4: 扫描PDF文件（不执行转换）
 echo ""
 echo "🔄 示例4: 扫描PDF文件"
+echo "按文件名从新到旧列出最近的10个PDF..."
 
 ../pdf2others-client scan \
     "$SOURCE_DIR" \
-    --recursive
+    --recursive \
+    --order new2old \
+    --max-files 10
 
 echo ""
 echo "🎉 所有示例完成！"

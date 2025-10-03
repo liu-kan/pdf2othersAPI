@@ -25,6 +25,8 @@ class ClientConfig:
     dry_run: bool = False
     quiet: bool = False
     verbose: bool = False
+    order: str = "old2new"
+    max_files: Optional[int] = None
     
     # 内部配置
     state_file: str = ".pdf2others_state.json"
@@ -58,6 +60,16 @@ class ClientConfig:
         elif "alltrans" in self.types:
             self.types = ["md", "txt", "jpg"]
         
+        # 验证文件排序
+        valid_orders = ("old2new", "new2old")
+        if self.order not in valid_orders:
+            raise ConfigurationError(f"无效的排序方式: {self.order}。支持的选项: {', '.join(valid_orders)}")
+
+        # 验证最大文件数
+        if self.max_files is not None:
+            if self.max_files <= 0:
+                raise ConfigurationError("--max-files 必须为正整数")
+
         # 验证并发数
         if self.concurrency < 1:
             self.concurrency = 1
@@ -99,7 +111,9 @@ class ClientConfig:
                f"output_path={self.output_path}, " \
                f"types={self.types}, " \
                f"mode={self.get_output_mode()}, " \
-               f"concurrency={self.concurrency})"
+               f"concurrency={self.concurrency}, " \
+               f"order={self.order}, " \
+               f"max_files={self.max_files})"
 
 
 def create_default_config() -> ClientConfig:

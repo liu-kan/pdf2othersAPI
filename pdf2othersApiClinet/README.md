@@ -9,6 +9,7 @@
 - ⚡ **并发处理**：支持多线程并发上传和下载，提高效率
 - 💾 **断点续传**：支持中断后继续处理，避免重复工作
 - 📁 **灵活输出**：支持平铺和结构化两种文件组织方式
+- 🧭 **可控顺序**：按文件名顺序处理PDF，可选旧到新或新到旧，并支持限定最大数量
 - 🎯 **格式选择**：可选择性下载Markdown、文本、图片或PDF文件
 - 📊 **进度显示**：实时显示处理进度和状态
 - 🔧 **错误处理**：完善的错误处理和重试机制
@@ -98,6 +99,8 @@ chmod +x pdf2others-client
 | `-p, --flat` | `False` | 平铺模式 | `--flat` |
 | `-c, --structured` | `True` | 结构化模式 | `--structured` |
 | `--concurrency` | `3` | 并发数 | `--concurrency 5` |
+| `--order` | `old2new` | PDF文件处理顺序（`old2new`/`new2old`） | `--order new2old` |
+| `--max-files` | `全部` | 最多处理的PDF数量 | `--max-files 100` |
 | `--resume` | `False` | 断点续传 | `--resume` |
 | `--force` | `False` | 强制重新处理 | `--force` |
 | `--dry-run` | `False` | 试运行模式 | `--dry-run` |
@@ -293,6 +296,20 @@ output/
     -o "/path/to/flat/output" \
     -t "md,txt" \
     --flat
+```
+
+### 示例5：控制扫描顺序与数量
+
+```bash
+# 仅处理最新的20个PDF文件
+./pdf2others-client \
+    --api-key "FTLb1T12DALL39kZqCVoY/FiPxvcQHSCPPoooHKoYDQ" \
+    --api-url "http://localhost:8000" \
+    -d "/path/to/pdfs" \
+    -o "/path/to/output" \
+    --order new2old \
+    --max-files 20 \
+    --structured
 ```
 
 ## API响应格式
