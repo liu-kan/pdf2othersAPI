@@ -114,7 +114,7 @@ curl -X POST "http://localhost:8000/auth/keys" \
 
 ## 📚 批量转换客户端
 
-项目提供了批量转换客户端，使用方法请查看[pdf2othersApiClient](/pdf2othersApiClient/INSTALL.md)
+项目提供了批量转换客户端，使用方法请查看[pdf2othersApiClient](/liuk/pdf2othersAPI/src/branch/master/pdf2othersApiClinet/INSTALL.md)
 
 ## 🔧 主要端点
 
