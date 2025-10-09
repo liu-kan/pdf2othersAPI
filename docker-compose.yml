@@ -2,8 +2,7 @@ version: '3.8'
 
 services:
   postgres:
-    image: postgres:15-alpine
-    platform: linux/arm64
+    image: postgres:17
     environment:
       POSTGRES_DB: ${DB_NAME:-pdf2others}
       POSTGRES_USER: ${DB_USER:-postgres}

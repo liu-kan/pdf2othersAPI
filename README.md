@@ -27,10 +27,6 @@
 git clone <repository-url>
 cd pdf2othersAPI
 ```
-pip install --upgrade pip
-pip install uv
-uv pip install -U "mineru[core]"
-conda install -c conda-forge pandoc
 
 Install a software renderer that provides libGL.so.1; on Debian/Ubuntu use sudo apt-get update && sudo apt-get install -y libgl1-mesa-glx libglib2.0-0, on CentOS/RHEL use sudo yum install -y mesa-libGL mesa-libGLU.
 If you only run OpenCV in scripts (no GUI), switch to the headless wheel: pip install --upgrade opencv-python-headless (and uninstall opencv-python if present) so no GL dependency is required.
@@ -41,7 +37,13 @@ Once the environment imports cv2 without raising ImportError: libGL.so.1, the Mi
 ### 2. 运行安装脚本
 
 ```bash
-python3 setup.py
+conda create -n pdf2othersAPI python=3.12
+conda activate pdf2othersAPI
+pip install --upgrade pip
+pip install uv
+uv pip install -U "mineru[core]"
+conda install -c conda-forge pandoc
+uv pip install -r requirements.txt
 ```
 
 ### 3. 配置环境
@@ -51,7 +53,7 @@ python3 setup.py
 ```env
 # vLLM 后端配置
 VLLM_API_KEY=your_vllm_api_key
-VLLM_API_URL=http://localhost:38800
+VLLM_API_URL=http://localhost:8008
 
 # 数据库配置
 DB_PASSWORD=your_db_password
@@ -60,7 +62,18 @@ SECRET_KEY=your_secret_key
 # 其他配置...
 ```
 
-### 4. 启动服务
+### 4. 初始化数据库
+
+```bash
+docker compose up -d
+```
+依次导入数据库初始化脚本
+
+ - scripts/1init_database.sql
+ - scripts/2steps.sql
+
+
+### 5. 启动服务
 
 ```bash
 python3 main.py
@@ -70,8 +83,8 @@ python3 main.py
 
 启动服务后，访问以下地址查看 API 文档：
 
-- Swagger UI: http://localhost:8000/docs
-- ReDoc: http://localhost:8000/redoc
+- Swagger UI: http://localhost:8008/docs
+- ReDoc: http://localhost:8008/redoc
 
 ## 🔑 获取API密钥
 
@@ -79,11 +92,8 @@ python3 main.py
 
 ### 查看默认密钥
 
-运行数据库初始化脚本后，会显示默认API密钥信息：
+数据库初始化后，会显示默认API密钥信息：
 
-```bash
-python3 init_database.py
-```
 
 ### 默认密钥（仅用于开发测试）
 
