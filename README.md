@@ -249,7 +249,7 @@ curl "http://localhost:8000/auth/me" \
 FastAPI 服务层
     ↓
 ┌─────────────────┬─────────────────┬─────────────────┐
-│  文件上传处理   │  哈希管理模块   │  PDF转换模块    │
+│  文件上传处理     │  哈希管理模块     │   PDF转换模块    │
 └─────────────────┴─────────────────┴─────────────────┘
     ↓                    ↓                    ↓
 文件存储系统        PostgreSQL数据库      MinerU + Pandoc
@@ -302,15 +302,24 @@ pytest --cov=app tests/
 | `TMP_TRS_DIR` | 临时目录 | `/tmp/pdf2others` |
 | `MAX_FILE_SIZE_MB` | 最大文件大小 | `100` |
 
-### vLLM 后端启动
+### MinerU2 vLLM 后端私有化部署
 
 ```bash
+# if vllm>=0.10.1
+pip install "mineru-vl-utils[vllm]==0.1.13"
+# elif vllm<0.10.1 (例如一些国产GPU适配时)
+# 安装vLLM对应的docker镜像
+pip install modelscope
+modelscope download --model OpenDataLab/MinerU2.5-2509-1.2B --local_dir MinerU2.5-2509-1.2B
+# if vllm>=0.10.1
 vllm serve MinerU2.5-2509-1.2B \
   --host 0.0.0.0 \
   --port 38800 \
   --tensor-parallel-size 1 \
-  --gpu-memory-utilization 0.9 \
+  --gpu-memory-utilization 0.5 \
   --logits-processors mineru_vl_utils:MinerULogitsProcessor
+# elif vllm<0.10.1 (例如一些国产GPU适配时)
+vllm serve MinerU2.5-2509-1.2B --host 0.0.0.0 --port 38800 --trust-remote-code --tensor-parallel-size 1 --gpu-memory-utilization 0.95
 ```
 
 ## 🐛 故障排除
