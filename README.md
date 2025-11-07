@@ -53,7 +53,7 @@ uv pip install -r requirements.txt
 ```env
 # vLLM 后端配置
 VLLM_API_KEY=your_vllm_api_key
-VLLM_API_URL=http://localhost:8008
+VLLM_API_URL=http://localhost:8000
 
 # 数据库配置
 DB_PASSWORD=your_db_password
@@ -110,7 +110,7 @@ python3 main.py
 python3 tools/api_key_manager.py create
 
 # 或使用API（需要admin权限）
-curl -X POST "http://localhost:8000/auth/keys" \
+curl -X POST "http://localhost:8008/auth/keys" \
   -H "X-API-Key: pdf2others-admin-2024-demo" \
   -H "Content-Type: application/json" \
   -d '{
@@ -134,7 +134,7 @@ curl -X POST "http://localhost:8000/auth/keys" \
 
 **方式1：使用 X-API-Key 请求头（推荐）**
 ```bash
-curl -X POST "http://localhost:8000/api/v1/convert" \
+curl -X POST "http://localhost:8008/api/v1/convert" \
   -H "X-API-Key: your-api-key-here" \
   -F "file=@document.pdf" \
   -F "output_format=both"
@@ -142,7 +142,7 @@ curl -X POST "http://localhost:8000/api/v1/convert" \
 
 **方式2：使用 Authorization Bearer 头**
 ```bash
-curl -X POST "http://localhost:8000/api/v1/convert" \
+curl -X POST "http://localhost:8008/api/v1/convert" \
   -H "Authorization: Bearer your-api-key-here" \
   -F "file=@document.pdf" \
   -F "output_format=both"
@@ -150,7 +150,7 @@ curl -X POST "http://localhost:8000/api/v1/convert" \
 
 **方式3：使用查询参数**
 ```bash
-curl -X POST "http://localhost:8000/api/v1/convert?api_key=your-api-key-here" \
+curl -X POST "http://localhost:8008/api/v1/convert?api_key=your-api-key-here" \
   -F "file=@document.pdf" \
   -F "output_format=both"
 ```
@@ -159,30 +159,30 @@ curl -X POST "http://localhost:8000/api/v1/convert?api_key=your-api-key-here" \
 
 ```bash
 # 下载 Markdown
-curl "http://localhost:8000/md/{hash}/{collision_id}.md" \
+curl "http://localhost:8008/md/{hash}/{collision_id}.md" \
   -H "X-API-Key: your-api-key-here"
 
 # 下载 TXT
-curl "http://localhost:8000/txt/{hash}/{collision_id}.txt" \
+curl "http://localhost:8008/txt/{hash}/{collision_id}.txt" \
   -H "X-API-Key: your-api-key-here"
 
 # 下载图片
-curl "http://localhost:8000/images/{hash}/{collision_id}/{filename}" \
+curl "http://localhost:8008/images/{hash}/{collision_id}/{filename}" \
   -H "X-API-Key: your-api-key-here"
 ```
 
 ### 健康检查
 
 ```bash
-curl "http://localhost:8000/health"
+curl "http://localhost:8008/health"
 ```
 
 ## 📖 API文档
 
 启动服务后，访问以下地址查看 API 文档：
 
-- Swagger UI: http://localhost:8000/docs
-- ReDoc: http://localhost:8000/redoc
+- Swagger UI: http://localhost:8008/docs
+- ReDoc: http://localhost:8008/redoc
 
 ## 🔐 API认证说明
 
@@ -231,13 +231,13 @@ API密钥具有不同的权限级别：
 
 ```bash
 # 使用默认转换密钥测试PDF转换
-curl -X POST "http://localhost:8000/api/v1/convert" \
+curl -X POST "http://localhost:8008/api/v1/convert" \
   -H "X-API-Key: pdf2others-convert-2024-demo" \
   -F "file=@your-document.pdf" \
   -F "output_format=both"
 
 # 查看当前密钥信息
-curl "http://localhost:8000/auth/me" \
+curl "http://localhost:8008/auth/me" \
   -H "X-API-Key: pdf2others-convert-2024-demo"
 ```
 
@@ -295,7 +295,7 @@ pytest --cov=app tests/
 | 变量名 | 描述 | 默认值 |
 |--------|------|--------|
 | `VLLM_API_KEY` | vLLM API 密钥 | 必需 |
-| `VLLM_API_URL` | vLLM 服务地址 | `http://localhost:38800` |
+| `VLLM_API_URL` | vLLM 服务地址 | `http://localhost:8000` |
 | `DB_PASSWORD` | 数据库密码 | 必需 |
 | `SECRET_KEY` | 应用密钥 | 必需 |
 | `PDFs_PATH` | 文件存储路径 | `/var/lib/pdf2others/storage` |
@@ -314,12 +314,12 @@ modelscope download --model OpenDataLab/MinerU2.5-2509-1.2B --local_dir MinerU2.
 # if vllm>=0.10.1
 vllm serve MinerU2.5-2509-1.2B \
   --host 0.0.0.0 \
-  --port 38800 \
+  --port 8000 \
   --tensor-parallel-size 1 \
   --gpu-memory-utilization 0.5 \
   --logits-processors mineru_vl_utils:MinerULogitsProcessor
 # elif vllm<0.10.1 (例如一些国产GPU适配时)
-vllm serve MinerU2.5-2509-1.2B --host 0.0.0.0 --port 38800 --trust-remote-code --tensor-parallel-size 1 --gpu-memory-utilization 0.95
+vllm serve MinerU2.5-2509-1.2B --host 0.0.0.0 --port 8000 --trust-remote-code --tensor-parallel-size 1 --gpu-memory-utilization 0.95
 ```
 
 ## 🐛 故障排除
